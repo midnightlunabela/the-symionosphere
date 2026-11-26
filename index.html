@@ -1,0 +1,1746 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Symionosphere</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080914;
+  --panel:rgba(19,20,39,.82);
+  --purple:#b9a3ff;
+  --lavender:#ded3ff;
+  --white:#f5f3ff;
+  --muted:#aaa8c3;
+  --line:rgba(194,174,255,.18);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 50% 0%,#19152e 0%,transparent 48%),
+    radial-gradient(ellipse at 90% 65%,#11152b 0%,transparent 42%),
+    var(--bg);
+  font-family:"DM Sans",sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+
+#backgroundStars {
+  position:fixed;inset:0;pointer-events:none;
+  overflow:hidden;z-index:0;
+}
+.bg-star {
+  position:absolute;color:#d9d0ff;
+  animation:backgroundTwinkle var(--duration,4s) ease-in-out infinite;
+  animation-delay:var(--delay,0s);opacity:.45;
+  text-shadow:0 0 8px #c7b5ff,0 0 18px #9a7cff;
+}
+@keyframes backgroundTwinkle {
+  0%,100% { opacity:.18;transform:scale(.7) rotate(0deg); }
+  50% { opacity:.9;transform:scale(1.25) rotate(18deg); }
+}
+.site-wrap { position:relative;z-index:1; }
+
+nav {
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;padding:16px clamp(18px,5vw,70px);
+  background:rgba(7,8,18,.92);
+  border-bottom:1px solid rgba(194,174,255,.1);
+  backdrop-filter:blur(18px);
+}
+.logo {
+  color:var(--lavender);font-weight:600;
+  letter-spacing:1.5px;font-size:14px;white-space:nowrap;
+}
+.nav-links { display:flex;flex-wrap:wrap;gap:8px; }
+.nav-link {
+  color:var(--muted);background:transparent;border:0;
+  font-size:12px;padding:8px 12px;border-radius:20px;transition:.2s;
+}
+.nav-link:hover,.nav-link.active {
+  color:white;background:rgba(185,163,255,.15);
+}
+.nav-link.active { box-shadow:inset 0 0 0 1px rgba(185,163,255,.16); }
+
+.public-section {
+  display:none;width:min(100% - 36px,1050px);
+  margin:auto;padding:85px 0;animation:sectionAppear .35s ease;
+}
+.public-section.active-section { display:block; }
+#home.public-section.active-section { display:flex; }
+@keyframes sectionAppear {
+  from { opacity:0;transform:translateY(8px); }
+  to { opacity:1;transform:translateY(0); }
+}
+.hero {
+  min-height:590px;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+}
+.eyebrow {
+  color:var(--purple);text-transform:uppercase;
+  letter-spacing:4px;font-size:10px;margin-bottom:20px;
+}
+h1 {
+  font-size:clamp(42px,8vw,76px);font-weight:300;
+  letter-spacing:-2px;line-height:1.08;margin:0;
+  background:linear-gradient(110deg,#fff,#c7b7ff 55%,#8e8bc9);
+  color:transparent;background-clip:text;-webkit-background-clip:text;
+}
+.hero-subtitle {
+  color:var(--muted);max-width:520px;line-height:1.9;
+  font-size:14px;margin:24px auto 30px;
+}
+.primary-btn,.secondary-btn {
+  display:inline-block;border-radius:30px;padding:12px 22px;
+  text-decoration:none;font-size:12px;transition:.2s;
+}
+.primary-btn {
+  color:#111020;background:linear-gradient(110deg,#e5dcff,#a994ed);
+  border:0;font-weight:600;
+}
+.primary-btn:hover {
+  transform:translateY(-2px);box-shadow:0 0 25px #9e83ff55;
+}
+.secondary-btn {
+  color:var(--lavender);border:1px solid var(--line);background:transparent;
+}
+.section-heading { text-align:center;margin-bottom:30px; }
+.section-heading h2 {
+  font-size:clamp(26px,4vw,38px);font-weight:400;margin:0 0 12px;
+}
+.section-heading p {
+  color:var(--muted);font-size:13px;line-height:1.8;
+  margin:auto;max-width:560px;
+}
+.panel {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.2);
+  backdrop-filter:blur(16px);
+}
+
+/* STAR MAP */
+.sky-panel { padding:18px;overflow:hidden; }
+.sky-toolbar {
+  display:flex;flex-wrap:wrap;justify-content:space-between;
+  align-items:center;gap:12px;padding:4px 4px 15px;
+}
+.sky-toolbar label { color:var(--muted);font-size:12px; }
+.sky-controls { display:flex;align-items:center;gap:7px; }
+.sky-control-btn {
+  min-width:36px;height:34px;padding:0 11px;
+  color:var(--lavender);background:rgba(185,163,255,.1);
+  border:1px solid var(--line);border-radius:10px;font-size:12px;
+  transition:.2s;
+}
+.sky-control-btn:hover {
+  background:rgba(185,163,255,.23);
+  border-color:rgba(185,163,255,.5);
+}
+.sky-control-btn:active { transform:scale(.94); }
+.sky-zoom-level {
+  min-width:43px;text-align:center;color:var(--muted);
+  font-size:10px;font-variant-numeric:tabular-nums;
+}
+.sky-map-wrap {
+  position:relative;width:100%;border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(80,66,130,.17),transparent 65%),
+    #090b19;
+}
+#sky {
+  width:100%;height:auto;aspect-ratio:800 / 440;display:block;
+  min-height:0;overflow:hidden;touch-action:none;cursor:grab;
+  user-select:none;-webkit-user-select:none;
+}
+#sky.dragging { cursor:grabbing; }
+#skyViewport { transform-origin:0 0; }
+.constellation-line {
+  stroke:#a99adf;stroke-width:1.1;opacity:.55;stroke-dasharray:4 6;
+}
+.constellation-halo {
+  fill:#bba8ff;opacity:.18;filter:url(#softGlow);
+}
+.bling {
+  transform-box:fill-box;transform-origin:center;
+  animation:blingTwinkle var(--twinkle,3s) ease-in-out infinite;
+  animation-delay:var(--wait,0s);
+}
+.bling-core { fill:#fffaff;filter:url(#starGlow); }
+.bling-ray { fill:#e9e0ff;filter:url(#starGlow); }
+.bling-halo { fill:#a88aff;opacity:.32;filter:url(#softGlow); }
+@keyframes blingTwinkle {
+  0%,100% { opacity:.72;transform:scale(.82) rotate(-5deg); }
+  50% { opacity:1;transform:scale(1.18) rotate(5deg); }
+}
+.entry-star {
+  cursor:grab;transition:opacity .2s;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.entry-star:hover { opacity:.85; }
+.entry-star:focus { outline:none; }
+.entry-star.dragging-star { cursor:grabbing;opacity:1; }
+.entry-star.awaiting-arrival { opacity:0; }
+.entry-star.new-arrival {
+  animation:newStarArrival 1.1s ease-out;
+}
+@keyframes newStarArrival {
+  0% { opacity:.15;filter:drop-shadow(0 0 0 transparent); }
+  35% { opacity:1;filter:drop-shadow(0 0 13px #e5d5ff); }
+  65% { filter:drop-shadow(0 0 20px #b99aff); }
+  100% { opacity:1;filter:drop-shadow(0 0 5px #b99aff); }
+}
+.sky-hint {
+  text-align:center;color:#8985a9;font-size:10px;
+  padding:12px 5px 0;line-height:1.7;
+}
+.sky-legend {
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:20px;padding:15px 8px 3px;
+  color:var(--muted);font-size:11px;text-align:center;
+}
+.sky-legend span { display:inline-flex;align-items:center;gap:6px; }
+.legend-symbol { color:var(--lavender);font-size:15px; }
+
+/* FORMS */
+.form-panel {
+  padding:clamp(20px,4vw,34px);max-width:680px;margin:auto;
+}
+.form-panel label {
+  display:block;font-size:12px;color:var(--lavender);margin:18px 0 8px;
+}
+.form-panel input,.form-panel textarea { width:100%;font-size:13px; }
+.form-panel textarea { min-height:180px;resize:vertical;line-height:1.7; }
+.handwriting { font-family:"Caveat",cursive !important;font-size:21px !important; }
+.form-note {
+  color:var(--muted);font-size:11px;line-height:1.7;margin:12px 0 18px;
+}
+.checkbox-row {
+  display:flex;align-items:center;gap:9px;color:var(--muted);
+  font-size:12px;margin:16px 0;
+}
+.checkbox-row input { width:auto; }
+button:disabled { opacity:.5;cursor:wait; }
+
+/* ARCHIVES */
+.archive-list {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;
+}
+.archive-card {
+  padding:20px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(20,21,42,.65);text-align:left;color:white;transition:.2s;
+}
+.archive-card:hover { border-color:#b6a2ff;transform:translateY(-2px); }
+.archive-card strong {
+  display:block;font-size:14px;font-weight:500;margin-bottom:7px;
+}
+.archive-card span { color:var(--muted);font-size:11px; }
+
+/* ABOUT */
+.about-copy {
+  max-width:700px;margin:auto;padding:38px 30px;text-align:center;
+  color:var(--muted);font-family:"DM Sans",sans-serif;
+  font-size:13px;line-height:2;
+}
+.about-intro,.about-body {
+  font-family:"DM Sans",sans-serif;font-size:13px;
+  line-height:2;color:#aaa8c3;
+}
+.about-intro { margin:0 0 27px; }
+.about-quote {
+  margin:28px 0;font-family:"Caveat",cursive;
+  font-size:clamp(25px,4.5vw,32px);font-weight:500;
+  line-height:1.35;letter-spacing:.3px;color:#d9cbff;
+}
+.about-body { margin:26px 0 12px; }
+.about-ending {
+  margin:13px 0 0;font-family:"DM Sans",sans-serif;
+  font-size:13px;font-weight:700;line-height:1.8;color:#f1efff;
+}
+
+/* FOOTER */
+footer {
+  text-align:center;color:#77758f;font-size:11px;padding:35px 20px 45px;
+  border-top:1px solid rgba(194,174,255,.1);line-height:2;
+}
+
+/* MESSAGE WINDOW */
+.modal-backdrop {
+  display:none;position:fixed;inset:0;z-index:50;
+  background:rgba(3,4,12,.78);backdrop-filter:blur(9px);
+  padding:18px;align-items:center;justify-content:center;
+}
+.modal-backdrop.show { display:flex; }
+.message-modal {
+  width:min(100%,560px);max-height:85vh;overflow-y:auto;
+  padding:30px;position:relative;
+  background:linear-gradient(145deg,#17172d,#0d1020);
+  border:1px solid rgba(194,174,255,.28);border-radius:22px;
+  box-shadow:0 0 50px rgba(125,99,220,.16);
+}
+.close-modal {
+  position:absolute;right:18px;top:15px;background:transparent;
+  border:0;color:var(--muted);font-size:24px;
+}
+#modalTitle { font-size:23px;font-weight:400;margin:12px 25px 8px 0; }
+#modalMeta { color:var(--muted);font-size:11px;margin-bottom:22px; }
+#modalMessage {
+  font-family:"Caveat",cursive;font-size:24px;line-height:1.55;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:#eee9ff;
+}
+
+/* TOAST */
+#toast {
+  position:fixed;z-index:80;bottom:22px;left:50%;
+  transform:translate(-50%,20px);background:#24213b;color:white;
+  border:1px solid var(--line);border-radius:30px;padding:12px 20px;
+  font-size:12px;opacity:0;pointer-events:none;transition:.3s;
+  text-align:center;max-width:calc(100% - 30px);
+}
+#toast.show { opacity:1;transform:translate(-50%,0); }
+
+/* SHOOTING STAR */
+#shootingStar {
+  position:fixed;z-index:60;top:0;left:0;width:135px;height:3px;
+  opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,#a98aff 55%,#fff 100%);
+  border-radius:50%;
+  box-shadow:0 0 9px #c4aaff,0 0 19px #b99aff;
+  transform:translate(-50%,-50%) rotate(-22deg);
+  will-change:left,top,opacity,transform;
+}
+#shootingStar::after {
+  content:"";position:absolute;right:-5px;top:50%;
+  width:9px;height:9px;border-radius:50%;
+  background:#fff;transform:translateY(-50%);
+  box-shadow:0 0 9px #fff,0 0 18px #c4aaff,0 0 30px #a98aff;
+}
+@media(prefers-reduced-motion:reduce) {
+  .entry-star.new-arrival { animation:none; }
+  .bg-star,.bling { animation-duration:8s; }
+}
+
+/* EMPTY AND STATUS */
+.empty-state {
+  color:var(--muted);font-size:13px;text-align:center;padding:30px 12px;
+}
+.status-line {
+  color:var(--muted);font-size:11px;text-align:center;margin-top:12px;
+}
+
+/* PRIVATE ADMIN */
+#admin { display:none; }
+#admin.private-open { display:block; }
+.admin-panel {
+  max-width:760px;margin:auto;padding:clamp(20px,4vw,34px);
+}
+.admin-panel h3 { font-size:18px;font-weight:400;margin:0 0 10px; }
+.admin-description {
+  color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:22px;
+}
+.admin-form input { width:100%;margin:8px 0; }
+.admin-form button { margin-top:12px; }
+.admin-entry {
+  padding:18px;border:1px solid var(--line);
+  background:rgba(20,21,42,.65);border-radius:15px;margin-top:13px;
+}
+.admin-entry h4 { margin:0 0 7px;font-size:14px;font-weight:500; }
+.admin-entry p {
+  color:var(--muted);font-size:12px;line-height:1.7;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.admin-entry small { color:#9994b8;font-size:10px; }
+.delete-btn {
+  background:rgba(170,65,90,.13);color:#ffb5c4;
+  border:1px solid rgba(255,150,175,.25);border-radius:25px;
+  padding:9px 15px;font-size:11px;margin-top:8px;
+}
+.delete-btn:hover { background:rgba(170,65,90,.28); }
+.admin-topline {
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;margin-bottom:15px;
+}
+.admin-topline span { color:var(--muted);font-size:11px; }
+.logout-btn {
+  background:transparent;color:var(--lavender);
+  border:1px solid var(--line);padding:9px 15px;
+  border-radius:25px;font-size:11px;
+}
+#adminDashboard { display:none; }
+.backup-panel {
+  padding:18px;margin:20px 0;border:1px solid rgba(185,163,255,.2);
+  background:rgba(10,12,29,.55);border-radius:16px;
+}
+.backup-panel h4 {
+  margin:0 0 8px;color:var(--lavender);font-size:14px;font-weight:500;
+}
+.backup-panel p {
+  color:var(--muted);font-size:11px;line-height:1.8;margin:0 0 14px;
+}
+.backup-btn {
+  background:rgba(185,163,255,.13);color:var(--lavender);
+  border:1px solid rgba(185,163,255,.35);border-radius:25px;
+  padding:11px 17px;font-size:11px;transition:.2s;
+}
+.backup-btn:hover { background:rgba(185,163,255,.24); }
+
+/* MOBILE */
+@media(max-width:600px) {
+  nav { align-items:flex-start;flex-direction:column;gap:8px; }
+  .nav-links {
+    width:100%;gap:2px;overflow-x:auto;flex-wrap:nowrap;
+    padding-bottom:3px;scrollbar-width:none;
+  }
+  .nav-links::-webkit-scrollbar { display:none; }
+  .nav-link { padding:7px 9px;font-size:11px;flex-shrink:0; }
+  .public-section { padding:65px 0; }
+  .hero { min-height:500px; }
+  .message-modal { padding:25px 20px; }
+  .about-copy { padding:30px 22px; }
+  .sky-legend { gap:12px;padding:13px 5px 2px;font-size:10px; }
+  .legend-symbol { font-size:14px; }
+  .sky-toolbar { align-items:flex-start; }
+  .sky-controls { width:100%;justify-content:flex-end; }
+  .sky-control-btn { min-width:38px;height:36px; }
+  .sky-zoom-level { min-width:48px; }
+}
+</style>
+</head>
+
+<body>
+<div id="backgroundStars"></div>
+<div id="shootingStar"></div>
+
+<div class="site-wrap">
+<nav>
+  <div class="logo">✧ THE SYMIONOSPHERE</div>
+  <div class="nav-links">
+    <button type="button" class="nav-link active" data-section="home">Home</button>
+    <button type="button" class="nav-link" data-section="starmap">Star Map</button>
+    <button type="button" class="nav-link" data-section="submit">Submit</button>
+    <button type="button" class="nav-link" data-section="archives">Archives</button>
+    <button type="button" class="nav-link" data-section="about">About</button>
+  </div>
+</nav>
+
+<section class="public-section hero active-section" id="home">
+  <div class="eyebrow">A little universe of stories</div>
+  <h1>The Symionosphere</h1>
+  <p class="hero-subtitle">
+    A little universe where every message becomes a star,
+    every story finds a place, and no one has to feel alone.
+  </p>
+  <button class="primary-btn" type="button" data-go-section="submit">
+    Leave a little star ✧
+  </button>
+</section>
+
+<section class="public-section" id="starmap">
+  <div class="section-heading">
+    <div class="eyebrow">Our shared universe</div>
+    <h2>The Star Map</h2>
+    <p>Every message left here becomes a little light in our sky. Choose a star to read the story it carries.</p>
+  </div>
+
+  <div class="panel sky-panel">
+    <div class="sky-toolbar">
+      <label for="weekSelect">Choose a sky</label>
+      <select id="weekSelect">
+        <option value="current">This week's sky</option>
+      </select>
+      <div class="sky-controls">
+        <button class="sky-control-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+        <span class="sky-zoom-level" id="zoomLevel">100%</span>
+        <button class="sky-control-btn" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+        <button class="sky-control-btn" id="resetZoom" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="sky-map-wrap">
+      <svg id="sky" viewBox="0 0 800 440" role="img" aria-label="An interactive star map with a Y-shaped Cancer constellation">
+        <defs>
+          <filter id="starGlow" x="-250%" y="-250%" width="600%" height="600%">
+            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="softGlow" x="-250%" y="-250%" width="600%" height="600%">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+        </defs>
+        <g id="skyViewport">
+          <g id="cancerStars"></g>
+          <g id="entryStars"></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="sky-hint">
+      Drag a community star to move it · Drag empty space to explore · Use + and − to zoom · Tap a star to read its message
+    </div>
+    <div class="sky-legend">
+      <span><span class="legend-symbol">✧</span> Exclusively for Sy &amp; Symions</span>
+      <span><span class="legend-symbol">✦</span> Community messages</span>
+    </div>
+    <div class="status-line" id="skyStatus">Connecting to our universe...</div>
+  </div>
+</section>
+
+<section class="public-section" id="submit">
+  <div class="section-heading">
+    <div class="eyebrow">Your words belong here</div>
+    <h2>Leave a Little Star</h2>
+    <p>Write whatever your heart needs to let out. You can leave your name or keep your message anonymous.</p>
+  </div>
+  <div class="panel form-panel">
+    <form id="entryForm">
+      <label for="entryName">Your name or nickname</label>
+      <input id="entryName" maxlength="100" placeholder="What should we call you?">
+      <div class="checkbox-row">
+        <input type="checkbox" id="anonymousCheck" checked>
+        <label for="anonymousCheck" style="margin:0;color:var(--muted)">
+          Keep my message anonymous
+        </label>
+      </div>
+      <label for="entryTitle">Give your message a title</label>
+      <input id="entryTitle" maxlength="300" placeholder="A little title for your star..." required>
+      <label for="entryMessage">Your message</label>
+      <textarea id="entryMessage" class="handwriting" placeholder="Dear universe..." required></textarea>
+      <p class="form-note">
+        Your message will be visible to visitors of The Symionosphere.
+        Please avoid sharing private information that you would not want others to see.
+      </p>
+      <button class="primary-btn" id="submitBtn" type="submit">Send my star ✧</button>
+    </form>
+    <div class="status-line" id="formStatus"></div>
+  </div>
+</section>
+
+<section class="public-section" id="archives">
+  <div class="section-heading">
+    <div class="eyebrow">Nothing gets lost in the universe</div>
+    <h2>Past Skies</h2>
+    <p>Our sky changes each week, but the stars that came before remain here to be revisited.</p>
+  </div>
+  <div class="archive-list" id="archiveList">
+    <div class="empty-state">Gathering our past skies...</div>
+  </div>
+</section>
+
+<section class="public-section" id="about">
+  <div class="section-heading">
+    <div class="eyebrow">A universe made of us</div>
+    <h2>About This Little Universe</h2>
+  </div>
+  <div class="panel about-copy">
+    <p class="about-intro">
+      The Symionosphere was created as a place for stories that sometimes have nowhere else to go.
+      A place for thoughts, memories, quiet victories, difficult days, and everything in between.
+    </p>
+    <p class="about-quote">
+      “Sy is our moon, and we, the Symions, are the stars that brighten the sky.”
+    </p>
+    <p class="about-body">
+      Like stars scattered across a night sky, every person carries a story of their own.
+      Some shine brightly. Some are barely visible. But every single one deserves a place in this universe.
+    </p>
+    <p class="about-ending">Where every story deserves its own star.</p>
+  </div>
+</section>
+
+<!-- PRIVATE ADMIN AREA -->
+<section id="admin">
+  <div class="section-heading">
+    <div class="eyebrow">Private control room</div>
+    <h2>Administrator</h2>
+    <p>This area is reserved for the person taking care of our little universe.</p>
+  </div>
+  <div class="panel admin-panel">
+    <div id="adminLogin">
+      <h3>Welcome, administrator.</h3>
+      <p class="admin-description">
+        Sign in using the administrator email and password registered in Firebase Authentication.
+      </p>
+      <form id="adminLoginForm" class="admin-form">
+        <input type="email" id="adminEmail" placeholder="Administrator email" autocomplete="username" required>
+        <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required>
+        <button class="primary-btn" id="adminLoginBtn" type="submit">Sign in ✧</button>
+      </form>
+      <div class="status-line" id="adminLoginStatus"></div>
+    </div>
+
+    <div id="adminDashboard">
+      <div class="admin-topline">
+        <div>
+          <h3>Your control room</h3>
+          <span id="adminIdentity">Administrator access granted</span>
+        </div>
+        <button class="logout-btn" id="adminLogoutBtn" type="button">Log out</button>
+      </div>
+      <p class="admin-description">
+        Review the messages submitted by visitors. Deleting a message is permanent,
+        so please check carefully before confirming.
+      </p>
+      <div class="backup-panel">
+        <h4>Universe Backup</h4>
+        <p>
+          Save a copy of all currently stored published messages, including entries
+          from previous weeks. Keep this file somewhere safe outside this website.
+        </p>
+        <button class="backup-btn" id="exportBackupBtn" type="button">↓ Export Backup</button>
+        <div class="status-line" id="backupStatus"></div>
+      </div>
+      <div id="adminEntries">
+        <div class="empty-state">Loading your entries...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  THE SYMIONOSPHERE ✧<br>
+  Where every story deserves its own star.
+</footer>
+</div>
+
+<div class="modal-backdrop" id="entryModal">
+  <div class="message-modal">
+    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+    <div class="eyebrow">A message from our universe</div>
+    <h3 id="modalTitle"></h3>
+    <div id="modalMeta"></div>
+    <div id="modalMessage"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth,signInAnonymously,signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot,
+  query,where,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* FIREBASE CONFIGURATION */
+const firebaseConfig = {
+  apiKey:"AIzaSyCpk1GBBTf0DPc2Ovpi9DBLUo9cU5SU6Eg",
+  authDomain:"the-symionosphere.firebaseapp.com",
+  projectId:"the-symionosphere",
+  storageBucket:"the-symionosphere.firebasestorage.app",
+  messagingSenderId:"762806389017",
+  appId:"1:762806389017:web:fae1203b88a7e41b02dd88",
+  measurementId:"G-MYKND67H7R"
+};
+
+const ADMIN_UID = "jPrx59Wm6zMt5Dcj4dUKvjj0Kex2";
+const PRIVATE_ADMIN_HASH = "#midnight-control-room";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const entriesRef = collection(db,"entries");
+
+/* ELEMENT REFERENCES */
+const entryForm = document.getElementById("entryForm");
+const entryName = document.getElementById("entryName");
+const entryTitle = document.getElementById("entryTitle");
+const entryMessage = document.getElementById("entryMessage");
+const anonymousCheck = document.getElementById("anonymousCheck");
+const submitBtn = document.getElementById("submitBtn");
+const formStatus = document.getElementById("formStatus");
+const weekSelect = document.getElementById("weekSelect");
+const entryStars = document.getElementById("entryStars");
+const cancerStars = document.getElementById("cancerStars");
+const archiveList = document.getElementById("archiveList");
+const skyStatus = document.getElementById("skyStatus");
+const modal = document.getElementById("entryModal");
+const toast = document.getElementById("toast");
+const sky = document.getElementById("sky");
+const skyViewport = document.getElementById("skyViewport");
+const zoomInBtn = document.getElementById("zoomIn");
+const zoomOutBtn = document.getElementById("zoomOut");
+const resetZoomBtn = document.getElementById("resetZoom");
+const zoomLevel = document.getElementById("zoomLevel");
+const shootingStar = document.getElementById("shootingStar");
+
+const adminSection = document.getElementById("admin");
+const adminLogin = document.getElementById("adminLogin");
+const adminDashboard = document.getElementById("adminDashboard");
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminLoginBtn = document.getElementById("adminLoginBtn");
+const adminLoginStatus = document.getElementById("adminLoginStatus");
+const adminEntries = document.getElementById("adminEntries");
+const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+const exportBackupBtn = document.getElementById("exportBackupBtn");
+const backupStatus = document.getElementById("backupStatus");
+
+const publicSections = [...document.querySelectorAll(".public-section")];
+const navButtons = [...document.querySelectorAll(".nav-link")];
+
+let allEntries = [];
+let selectedWeek = "current";
+let authReady = false;
+let adminActive = false;
+
+/* STAR MAP VIEW STATE */
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 3;
+const ZOOM_STEP = 0.25;
+let skyScale = 1;
+let skyX = 0;
+let skyY = 0;
+
+let isDraggingSky = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragOriginX = 0;
+let dragOriginY = 0;
+let pointerMoved = false;
+let activePointerId = null;
+
+/* COMMUNITY STAR POSITION STORAGE */
+const STAR_POSITION_KEY = "symionosphere-community-star-positions-v1";
+let savedStarPositions = loadStarPositions();
+
+function loadStarPositions() {
+  try {
+    const saved = localStorage.getItem(STAR_POSITION_KEY);
+    return saved ? JSON.parse(saved) : {};
+  } catch(error) {
+    console.warn("Could not load saved star positions:",error);
+    return {};
+  }
+}
+
+function saveStarPositions() {
+  try {
+    localStorage.setItem(STAR_POSITION_KEY,JSON.stringify(savedStarPositions));
+  } catch(error) {
+    console.warn("Could not save saved star positions:",error);
+    showToast("This browser couldn't save the star's new position.");
+  }
+}
+
+function getSavedStarPosition(entryId) {
+  return savedStarPositions[entryId] || null;
+}
+
+/* SECTION NAVIGATION */
+function showSection(sectionId,updateAddress = true) {
+  const target = publicSections.find(section => section.id === sectionId);
+  if (!target) sectionId = "home";
+
+  publicSections.forEach(section => {
+    const isActive = section.id === sectionId;
+    section.classList.toggle("active-section",isActive);
+    section.setAttribute("aria-hidden",String(!isActive));
+  });
+
+  navButtons.forEach(button => {
+    const isActive = button.dataset.section === sectionId;
+    button.classList.toggle("active",isActive);
+    if (isActive) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+
+  adminSection.classList.remove("private-open");
+  if (updateAddress) history.replaceState(null,"",`#${sectionId}`);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+navButtons.forEach(button => {
+  button.addEventListener("click",() => showSection(button.dataset.section));
+});
+document.querySelectorAll("[data-go-section]").forEach(button => {
+  button.addEventListener("click",() => showSection(button.dataset.goSection));
+});
+
+/* PRIVATE ADMIN ROUTE */
+function updateAdminRoute() {
+  const isPrivateRoute = window.location.hash === PRIVATE_ADMIN_HASH;
+  if (isPrivateRoute) {
+    adminSection.classList.add("private-open");
+    publicSections.forEach(section => {
+      section.classList.remove("active-section");
+      section.setAttribute("aria-hidden","true");
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  adminSection.classList.remove("private-open");
+  const requestedSection = window.location.hash.slice(1);
+  const validSection = publicSections.some(section => section.id === requestedSection);
+  showSection(validSection ? requestedSection : "home",false);
+}
+window.addEventListener("hashchange",updateAdminRoute);
+
+/* STAR MAP ZOOM AND PAN */
+function updateSkyTransform() {
+  skyViewport.setAttribute("transform",`translate(${skyX} ${skyY}) scale(${skyScale})`);
+  zoomLevel.textContent = `${Math.round(skyScale * 100)}%`;
+  zoomOutBtn.disabled = skyScale <= MIN_ZOOM;
+  zoomInBtn.disabled = skyScale >= MAX_ZOOM;
+}
+
+function clampSkyPosition() {
+  const maxX = 800 * (skyScale - 1);
+  const maxY = 440 * (skyScale - 1);
+  skyX = Math.min(0,Math.max(-maxX,skyX));
+  skyY = Math.min(0,Math.max(-maxY,skyY));
+}
+
+function zoomSky(factor,centerX = 400,centerY = 220) {
+  const oldScale = skyScale;
+  const newScale = Math.min(MAX_ZOOM,Math.max(MIN_ZOOM,oldScale * factor));
+  if (newScale === oldScale) return;
+
+  const ratio = newScale / oldScale;
+  skyX = centerX - (centerX - skyX) * ratio;
+  skyY = centerY - (centerY - skyY) * ratio;
+  skyScale = newScale;
+  clampSkyPosition();
+  updateSkyTransform();
+}
+
+function resetSkyView() {
+  skyScale = 1;
+  skyX = 0;
+  skyY = 0;
+  updateSkyTransform();
+}
+
+function getSVGPoint(event) {
+  const point = sky.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  const matrix = sky.getScreenCTM();
+  if (!matrix) return {x:400,y:220};
+  const transformed = point.matrixTransform(matrix.inverse());
+  return {x:transformed.x,y:transformed.y};
+}
+
+/* Convert pointer coordinates into the unzoomed star-map coordinate system */
+function getStarMapPoint(event) {
+  const point = sky.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  const matrix = skyViewport.getScreenCTM();
+  if (!matrix) return {x:400,y:220};
+  const transformed = point.matrixTransform(matrix.inverse());
+  return {x:transformed.x,y:transformed.y};
+}
+
+zoomInBtn.addEventListener("click",() => zoomSky(1 + ZOOM_STEP));
+zoomOutBtn.addEventListener("click",() => zoomSky(1 / (1 + ZOOM_STEP)));
+resetZoomBtn.addEventListener("click",resetSkyView);
+
+sky.addEventListener("wheel",event => {
+  event.preventDefault();
+  const point = getSVGPoint(event);
+  zoomSky(event.deltaY < 0 ? 1.15 : 1 / 1.15,point.x,point.y);
+},{passive:false});
+
+/* DRAG EMPTY MAP AREA TO PAN */
+sky.addEventListener("pointerdown",event => {
+  if (event.button !== undefined && event.button !== 0) return;
+  if (event.target.closest && event.target.closest(".entry-star")) return;
+
+  const point = getSVGPoint(event);
+  isDraggingSky = true;
+  pointerMoved = false;
+  activePointerId = event.pointerId;
+  dragStartX = point.x;
+  dragStartY = point.y;
+  dragOriginX = skyX;
+  dragOriginY = skyY;
+  sky.classList.add("dragging");
+  sky.setPointerCapture(event.pointerId);
+});
+
+sky.addEventListener("pointermove",event => {
+  if (!isDraggingSky || event.pointerId !== activePointerId) return;
+  const point = getSVGPoint(event);
+  const deltaX = point.x - dragStartX;
+  const deltaY = point.y - dragStartY;
+
+  if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) pointerMoved = true;
+  if (!pointerMoved) return;
+
+  skyX = dragOriginX + deltaX;
+  skyY = dragOriginY + deltaY;
+  clampSkyPosition();
+  updateSkyTransform();
+});
+
+function finishSkyDrag(event) {
+  if (!isDraggingSky || event.pointerId !== activePointerId) return;
+  isDraggingSky = false;
+  sky.classList.remove("dragging");
+
+  if (sky.hasPointerCapture(event.pointerId)) {
+    sky.releasePointerCapture(event.pointerId);
+  }
+  activePointerId = null;
+
+  if (pointerMoved) {
+    sky.dataset.dragged = "true";
+    setTimeout(() => delete sky.dataset.dragged,180);
+  }
+}
+sky.addEventListener("pointerup",finishSkyDrag);
+sky.addEventListener("pointercancel",finishSkyDrag);
+
+sky.addEventListener("click",event => {
+  if (sky.dataset.dragged === "true") {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+},true);
+
+/* WEEK CALCULATION */
+function getWeekKey(date = new Date()) {
+  const d = new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2,"0")}`;
+}
+function weekLabel(key) {
+  return key === getWeekKey() ? "This week's sky" : `Sky of ${key}`;
+}
+
+/* TOAST */
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"),3000);
+}
+
+/* BACKGROUND SPARKLES */
+function createBackgroundStars() {
+  const holder = document.getElementById("backgroundStars");
+  const symbols = ["✧","✦","⋆","✧","✣"];
+  for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "bg-star";
+    star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    star.style.left = `${Math.random() * 100}%`;
+    star.style.top = `${Math.random() * 100}%`;
+    star.style.fontSize = `${5 + Math.random() * 12}px`;
+    star.style.setProperty("--duration",`${2.5 + Math.random() * 5}s`);
+    star.style.setProperty("--delay",`${Math.random() * 5}s`);
+    holder.appendChild(star);
+  }
+}
+
+/* BLING STAR GENERATOR */
+function sparkleMarkup(x,y,size,index = 0,eightPoint = false) {
+  const ray = size;
+  const thin = size * .17;
+  const points = eightPoint
+    ? [[0,-ray],[thin,-thin],[ray,0],[thin,thin],[0,ray],[-thin,thin],[-ray,0],[-thin,-thin]]
+    : [[0,-ray],[thin,0],[0,ray],[-thin,0]];
+  const pointString = points.map(p => `${p[0]},${p[1]}`).join(" ");
+  const innerSize = size * .22;
+
+  return `
+    <g transform="translate(${x} ${y})">
+      <g class="bling" style="--twinkle:${2.4 + (index % 5) * .55}s;--wait:${(index % 7) * -.45}s">
+        <circle class="bling-halo" r="${size * 1.8}"/>
+        <polygon class="bling-ray" points="${pointString}"/>
+        <circle class="bling-core" r="${innerSize}"/>
+      </g>
+    </g>
+  `;
+}
+
+/* CANCER CONSTELLATION — FIXED Y SHAPE */
+function drawCancerConstellation() {
+  const points = [[400,90],[400,190],[285,310],[515,310],[400,390]];
+  const lines = [[0,1],[1,2],[1,3],[1,4]];
+  let markup = "";
+
+  lines.forEach(([a,b]) => {
+    markup += `<line class="constellation-line" x1="${points[a][0]}" y1="${points[a][1]}" x2="${points[b][0]}" y2="${points[b][1]}"/>`;
+  });
+
+  points.forEach(([x,y],i) => {
+    markup += `<circle class="constellation-halo" cx="${x}" cy="${y}" r="20"/>`;
+    markup += sparkleMarkup(x,y,i === 1 ? 15 : 12,i,true);
+  });
+
+  const tiny = [
+    [350,140,5],[450,145,5],[330,260,5],[470,260,5],[250,355,6],
+    [550,355,6],[390,45,5],[430,405,5],[570,190,4],[220,200,4]
+  ];
+  tiny.forEach(([x,y,s],i) => markup += sparkleMarkup(x,y,s,i,i % 2 === 0));
+  cancerStars.innerHTML = markup;
+}
+
+/* STABLE STAR POSITION GENERATOR */
+function stableHash(value) {
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i++) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash,16777619);
+  }
+  return hash >>> 0;
+}
+
+function getDefaultStarPosition(entry,index = 0) {
+  const seed = stableHash(String(entry.id || entry.title || index));
+  const randomX = (seed & 0xffff) / 65535;
+  const randomY = ((seed >>> 16) & 0xffff) / 65535;
+  return {
+    x:65 + randomX * 670,
+    y:65 + randomY * 325
+  };
+}
+
+function getStableStarPosition(entry,index = 0) {
+  return getSavedStarPosition(entry.id) || getDefaultStarPosition(entry,index);
+}
+
+function getStableStarSize(entry) {
+  const seed = stableHash(String(entry.id || entry.title || ""));
+  return 8 + (seed % 7);
+}
+
+/* COMMUNITY MESSAGE STARS */
+let pendingArrivalId = null;
+
+function drawEntryStars() {
+  const visible = allEntries.filter(entry => {
+    if (selectedWeek === "current") return entry.weekKey === getWeekKey();
+    return entry.weekKey === selectedWeek;
+  });
+
+  let markup = "";
+
+  visible.forEach((entry,index) => {
+    const position = getStableStarPosition(entry,index);
+    const defaultPosition = getDefaultStarPosition(entry,index);
+    const x = defaultPosition.x;
+    const y = defaultPosition.y;
+    const size = getStableStarSize(entry);
+    const offsetX = position.x - x;
+    const offsetY = position.y - y;
+    const arrivalClass = entry.id === pendingArrivalId ? "awaiting-arrival" : "";
+
+    markup += `
+      <g class="entry-star ${arrivalClass}"
+         tabindex="0"
+         role="button"
+         aria-label="Open community message"
+         data-entry-id="${entry.id}"
+         data-base-x="${x}"
+         data-base-y="${y}"
+         data-position-x="${position.x}"
+         data-position-y="${position.y}"
+         transform="translate(${offsetX} ${offsetY})">
+        <circle cx="${x}" cy="${y}" r="${size * 2.8}"
+          fill="#a98cff" opacity=".14" filter="url(#softGlow)"/>
+        ${sparkleMarkup(x,y,size,index,index % 3 === 0)}
+      </g>
+    `;
+  });
+
+  entryStars.innerHTML = markup;
+
+  entryStars.querySelectorAll(".entry-star").forEach(star => {
+    star.addEventListener("click",event => {
+      if (star.dataset.dragged === "true") {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      const entry = visible.find(item => item.id === star.dataset.entryId);
+      if (entry) openEntry(entry);
+    });
+
+    star.addEventListener("keydown",event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        const entry = visible.find(item => item.id === star.dataset.entryId);
+        if (entry) openEntry(entry);
+      }
+    });
+  });
+
+  skyStatus.textContent =
+    `${visible.length} ${visible.length === 1 ? "star" : "stars"} in this sky`;
+}
+
+/* DRAG INDIVIDUAL COMMUNITY STARS */
+let activeStarDrag = null;
+
+entryStars.addEventListener("pointerdown",event => {
+  const star = event.target.closest(".entry-star");
+  if (!star) return;
+  if (event.button !== undefined && event.button !== 0) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  const point = getStarMapPoint(event);
+  const startX = Number(star.dataset.positionX);
+  const startY = Number(star.dataset.positionY);
+
+  activeStarDrag = {
+    star,
+    entryId:star.dataset.entryId,
+    pointerId:event.pointerId,
+    startPointerX:point.x,
+    startPointerY:point.y,
+    startX,
+    startY,
+    moved:false
+  };
+
+  star.classList.add("dragging-star");
+  star.setPointerCapture(event.pointerId);
+});
+
+entryStars.addEventListener("pointermove",event => {
+  if (!activeStarDrag || event.pointerId !== activeStarDrag.pointerId) return;
+
+  const drag = activeStarDrag;
+  const point = getStarMapPoint(event);
+  const dx = point.x - drag.startPointerX;
+  const dy = point.y - drag.startPointerY;
+
+  if (!drag.moved && Math.hypot(dx,dy) < 4) return;
+  drag.moved = true;
+
+  const newX = Math.max(25,Math.min(775,drag.startX + dx));
+  const newY = Math.max(25,Math.min(415,drag.startY + dy));
+
+  const baseX = Number(drag.star.dataset.baseX);
+  const baseY = Number(drag.star.dataset.baseY);
+
+  drag.star.dataset.positionX = newX;
+  drag.star.dataset.positionY = newY;
+  drag.star.setAttribute("transform",`translate(${newX - baseX} ${newY - baseY})`);
+});
+
+function finishStarDrag(event) {
+  if (!activeStarDrag || event.pointerId !== activeStarDrag.pointerId) return;
+
+  const drag = activeStarDrag;
+  activeStarDrag = null;
+  drag.star.classList.remove("dragging-star");
+
+  if (drag.star.hasPointerCapture(event.pointerId)) {
+    drag.star.releasePointerCapture(event.pointerId);
+  }
+
+  if (drag.moved) {
+    const x = Number(drag.star.dataset.positionX);
+    const y = Number(drag.star.dataset.positionY);
+
+    savedStarPositions[drag.entryId] = {x,y};
+    saveStarPositions();
+
+    drag.star.dataset.dragged = "true";
+    setTimeout(() => {
+      if (drag.star.isConnected) delete drag.star.dataset.dragged;
+    },250);
+  }
+}
+
+entryStars.addEventListener("pointerup",finishStarDrag);
+entryStars.addEventListener("pointercancel",finishStarDrag);
+
+/* SHOOTING STAR JOURNEY — FIXED */
+function waitForAnimationFrame() {
+  return new Promise(resolve => requestAnimationFrame(resolve));
+}
+
+async function playShootingStarToEntry(entry,sourceElement) {
+  try {
+    const sourceRect = sourceElement.getBoundingClientRect();
+    const startX = sourceRect.left + sourceRect.width / 2;
+    const startY = sourceRect.top + sourceRect.height / 2;
+
+    selectedWeek = "current";
+    weekSelect.value = "current";
+    resetSkyView();
+    showSection("starmap");
+
+    /* Wait until the Star Map is visible and laid out. */
+    await new Promise(resolve => setTimeout(resolve,400));
+    await waitForAnimationFrame();
+    await waitForAnimationFrame();
+
+    /* Find the destination star using its permanent Firestore ID. */
+    let targetStar = [...entryStars.querySelectorAll(".entry-star")]
+      .find(star => star.dataset.entryId === entry.id);
+
+    if (!targetStar) {
+      drawEntryStars();
+
+      targetStar = [...entryStars.querySelectorAll(".entry-star")]
+        .find(star => star.dataset.entryId === entry.id);
+    }
+
+    if (!targetStar) {
+      pendingArrivalId = null;
+      drawEntryStars();
+      shootingStar.style.opacity = "0";
+      showToast("Your message was saved, but its star could not be displayed.");
+      return;
+    }
+
+    const targetCircle = targetStar.querySelector("circle");
+    const targetRect = targetCircle.getBoundingClientRect();
+    const endX = targetRect.left + targetRect.width / 2;
+    const endY = targetRect.top + targetRect.height / 2;
+
+    const prefersReducedMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    shootingStar.style.left = `${startX}px`;
+    shootingStar.style.top = `${startY}px`;
+    shootingStar.style.opacity = "1";
+
+    if (
+      !prefersReducedMotion &&
+      typeof shootingStar.animate === "function"
+    ) {
+      const animation = shootingStar.animate([
+        {
+          left:`${startX}px`,
+          top:`${startY}px`,
+          opacity:0,
+          transform:"translate(-50%,-50%) rotate(-22deg) scale(.65)"
+        },
+        {
+          left:`${startX + (endX - startX) * .18}px`,
+          top:`${startY + (endY - startY) * .18}px`,
+          opacity:1,
+          transform:"translate(-50%,-50%) rotate(-22deg) scale(1)"
+        },
+        {
+          left:`${endX}px`,
+          top:`${endY}px`,
+          opacity:1,
+          transform:"translate(-50%,-50%) rotate(-22deg) scale(.8)"
+        }
+      ],{
+        duration:1150,
+        easing:"cubic-bezier(.2,.65,.3,1)"
+      });
+
+      await animation.finished.catch(() => {});
+    } else {
+      await new Promise(resolve => setTimeout(resolve,250));
+    }
+
+    /* Hide the shooting star after it reaches its destination. */
+    shootingStar.style.opacity = "0";
+
+    /*
+      FIX:
+      Firestore's onSnapshot listener can redraw entryStars while
+      the animation is running. That replaces the original targetStar
+      with a different SVG element.
+
+      Clear the pending state and redraw the map so the new star
+      is visible, then locate the CURRENT SVG element by its ID.
+    */
+    pendingArrivalId = null;
+    drawEntryStars();
+
+    await waitForAnimationFrame();
+
+    const arrivedStar = [...entryStars.querySelectorAll(".entry-star")]
+      .find(star => star.dataset.entryId === entry.id);
+
+    if (arrivedStar) {
+      arrivedStar.classList.remove("awaiting-arrival");
+      arrivedStar.classList.add("new-arrival");
+
+      setTimeout(() => {
+        if (arrivedStar.isConnected) {
+          arrivedStar.classList.remove("new-arrival");
+        }
+      },1300);
+    }
+
+    showToast("Your little star has found its place. ✧");
+
+  } catch(error) {
+    console.error("Star arrival animation error:",error);
+
+    /* A successful submission must never leave its star invisible. */
+    shootingStar.style.opacity = "0";
+    pendingArrivalId = null;
+    drawEntryStars();
+
+    showToast("Your star has found its place in our universe. ✧");
+  }
+}
+
+/* MESSAGE MODAL */
+function openEntry(entry) {
+  document.getElementById("modalTitle").textContent = entry.title || "A little message";
+  document.getElementById("modalMessage").textContent = entry.message || "";
+
+  const name = entry.isAnonymous
+    ? "A fellow Symion"
+    : (entry.name || "A fellow Symion");
+
+  let dateText = "";
+  if (entry.createdAt?.toDate) {
+    dateText = entry.createdAt.toDate().toLocaleDateString();
+  }
+
+  document.getElementById("modalMeta").textContent =
+    `${name}${dateText ? " · " + dateText : ""}`;
+  modal.classList.add("show");
+}
+
+document.getElementById("closeModal").addEventListener("click",() => {
+  modal.classList.remove("show");
+});
+modal.addEventListener("click",event => {
+  if (event.target === modal) modal.classList.remove("show");
+});
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") modal.classList.remove("show");
+});
+
+/* ARCHIVES */
+function drawArchives() {
+  const weeks = [...new Set(allEntries.map(entry => entry.weekKey).filter(Boolean))]
+    .sort((a,b) => b.localeCompare(a));
+
+  if (!weeks.length) {
+    archiveList.innerHTML = `<div class="empty-state">Our archive is waiting for its first stars.</div>`;
+    return;
+  }
+
+  archiveList.innerHTML = weeks.map(week => {
+    const count = allEntries.filter(entry => entry.weekKey === week).length;
+    return `
+      <button class="archive-card" type="button" data-week="${week}">
+        <strong>${weekLabel(week)}</strong>
+        <span>${week} · ${count} ${count === 1 ? "message" : "messages"}</span>
+      </button>
+    `;
+  }).join("");
+
+  archiveList.querySelectorAll("[data-week]").forEach(button => {
+    button.addEventListener("click",() => {
+      selectedWeek = button.dataset.week;
+      weekSelect.value = selectedWeek;
+      resetSkyView();
+      drawEntryStars();
+      showSection("starmap");
+    });
+  });
+}
+
+/* WEEK SELECTOR */
+function updateWeekSelector() {
+  const weeks = [...new Set(allEntries.map(entry => entry.weekKey).filter(Boolean))]
+    .sort((a,b) => b.localeCompare(a));
+
+  const previous = selectedWeek;
+  weekSelect.innerHTML = `<option value="current">This week's sky</option>`;
+
+  weeks.forEach(week => {
+    if (week !== getWeekKey()) {
+      const option = document.createElement("option");
+      option.value = week;
+      option.textContent = `${weekLabel(week)} (${week})`;
+      weekSelect.appendChild(option);
+    }
+  });
+
+  if (previous === "current" || weeks.includes(previous)) {
+    weekSelect.value = previous;
+  } else {
+    selectedWeek = "current";
+    weekSelect.value = "current";
+  }
+}
+
+weekSelect.addEventListener("change",() => {
+  selectedWeek = weekSelect.value;
+  resetSkyView();
+  drawEntryStars();
+});
+
+/* SUBMIT MESSAGE */
+entryForm.addEventListener("submit",async event => {
+  event.preventDefault();
+
+  if (!authReady || !auth.currentUser) {
+    showToast("Our universe is still connecting. Please try again.");
+    return;
+  }
+
+  const title = entryTitle.value.trim();
+  const message = entryMessage.value.trim();
+  const anonymous = anonymousCheck.checked;
+  const name = anonymous ? "Anonymous" : (entryName.value.trim() || "A fellow Symion");
+
+  if (!title || !message) {
+    showToast("Please add a title and your message.");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending your star...";
+  formStatus.textContent = "Sending your message into our universe...";
+
+  try {
+    const weekKey = getWeekKey();
+
+    const newEntry = {
+      name,
+      title,
+      message,
+      isAnonymous:anonymous,
+      createdAt:null,
+      weekKey,
+      status:"published"
+    };
+
+    const documentReference = await addDoc(entriesRef,{
+      name,title,message,isAnonymous:anonymous,
+      createdAt:serverTimestamp(),weekKey,status:"published"
+    });
+
+    /* Give the new message its permanent Firestore ID immediately. */
+    newEntry.id = documentReference.id;
+
+    /* Add it locally so the new star can appear without waiting for the listener. */
+    allEntries = [newEntry,...allEntries.filter(entry => entry.id !== newEntry.id)];
+    pendingArrivalId = newEntry.id;
+
+    selectedWeek = "current";
+    weekSelect.value = "current";
+    updateWeekSelector();
+    drawEntryStars();
+    drawArchives();
+
+    entryForm.reset();
+    anonymousCheck.checked = true;
+    entryName.disabled = true;
+
+    formStatus.textContent = "Your message has been sent. Watch your star find its place.";
+    showToast("Your message has entered our universe. ✧");
+
+    /* Animate from the submit button to the new star on the Star Map. */
+    await playShootingStarToEntry(newEntry,submitBtn);
+
+  } catch(error) {
+    console.error("Submission error:",error);
+    pendingArrivalId = null;
+    drawEntryStars();
+    showToast("We couldn't send your star. Please try again.");
+    formStatus.textContent = "Something went wrong. Please try again.";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send my star ✧";
+  }
+});
+
+anonymousCheck.addEventListener("change",() => {
+  entryName.disabled = anonymousCheck.checked;
+  if (anonymousCheck.checked) entryName.value = "";
+});
+entryName.disabled = true;
+
+/* ESCAPE USER CONTENT IN ADMIN VIEW */
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,character => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[character]);
+}
+
+/* ADMIN: RENDER ENTRIES */
+function drawAdminEntries() {
+  if (!adminActive) return;
+
+  if (!allEntries.length) {
+    adminEntries.innerHTML = `<div class="empty-state">There are no messages to review yet.</div>`;
+    return;
+  }
+
+  adminEntries.innerHTML = allEntries.map(entry => {
+    const dateText = entry.createdAt?.toDate
+      ? entry.createdAt.toDate().toLocaleString()
+      : "Date unavailable";
+    const safeTitle = escapeHTML(entry.title || "Untitled message");
+    const safeName = escapeHTML(entry.isAnonymous ? "Anonymous" : (entry.name || "A fellow Symion"));
+    const safeMessage = escapeHTML(entry.message || "");
+
+    return `
+      <article class="admin-entry">
+        <h4>${safeTitle}</h4>
+        <small>${safeName} · ${escapeHTML(dateText)}</small>
+        <p>${safeMessage}</p>
+        <small>Week: ${escapeHTML(entry.weekKey || "Unknown")}</small><br>
+        <button class="delete-btn" type="button" data-delete-id="${entry.id}">Delete message</button>
+      </article>
+    `;
+  }).join("");
+
+  adminEntries.querySelectorAll("[data-delete-id]").forEach(button => {
+    button.addEventListener("click",async () => {
+      const entryId = button.dataset.deleteId;
+      const confirmed = confirm("Are you sure you want to permanently delete this message? This action cannot be undone.");
+      if (!confirmed) return;
+
+      button.disabled = true;
+      button.textContent = "Deleting...";
+      try {
+        await deleteDoc(doc(db,"entries",entryId));
+        showToast("Message deleted.");
+      } catch(error) {
+        console.error("Delete error:",error);
+        showToast("Unable to delete this message. Check your admin access.");
+        button.disabled = false;
+        button.textContent = "Delete message";
+      }
+    });
+  });
+}
+
+/* EXPORT BACKUP */
+function exportBackup() {
+  if (!adminActive || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    backupStatus.textContent = "Administrator access is required.";
+    return;
+  }
+  if (!allEntries.length) {
+    backupStatus.textContent = "There are no messages to export yet.";
+    return;
+  }
+
+  exportBackupBtn.disabled = true;
+  exportBackupBtn.textContent = "Preparing backup...";
+
+  try {
+    const backupEntries = allEntries.map(entry => ({
+      id:entry.id,
+      name:entry.name || "",
+      title:entry.title || "",
+      message:entry.message || "",
+      isAnonymous:Boolean(entry.isAnonymous),
+      createdAt:entry.createdAt?.toDate ? entry.createdAt.toDate().toISOString() : null,
+      weekKey:entry.weekKey || "",
+      status:entry.status || "published"
+    }));
+
+    const backupData = {
+      backupName:"The Symionosphere",
+      backupType:"Firestore entries export",
+      schemaVersion:1,
+      projectId:"the-symionosphere",
+      collection:"entries",
+      exportedAt:new Date().toISOString(),
+      entryCount:backupEntries.length,
+      entries:backupEntries
+    };
+
+    const blob = new Blob([JSON.stringify(backupData,null,2)],{type:"application/json"});
+    const downloadURL = URL.createObjectURL(blob);
+    const now = new Date();
+    const datePart = now.toISOString().slice(0,10);
+    const timePart = now.toTimeString().slice(0,8).replace(/:/g,"-");
+    const filename = `symionosphere-backup-${datePart}-${timePart}.json`;
+
+    const link = document.createElement("a");
+    link.href = downloadURL;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(downloadURL),1000);
+
+    backupStatus.textContent = `Backup prepared: ${backupEntries.length} ${backupEntries.length === 1 ? "message" : "messages"} included.`;
+    showToast("Your universe backup is ready. ✧");
+  } catch(error) {
+    console.error("Backup export error:",error);
+    backupStatus.textContent = "The backup could not be created. Please try again.";
+  } finally {
+    exportBackupBtn.disabled = false;
+    exportBackupBtn.textContent = "↓ Export Backup";
+  }
+}
+exportBackupBtn.addEventListener("click",exportBackup);
+
+/* ADMIN LOGIN */
+adminLoginForm.addEventListener("submit",async event => {
+  event.preventDefault();
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  adminLoginBtn.disabled = true;
+  adminLoginBtn.textContent = "Signing in...";
+  adminLoginStatus.textContent = "Checking administrator credentials...";
+
+  try {
+    const credential = await signInWithEmailAndPassword(auth,email,password);
+    if (credential.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      await signInAnonymously(auth);
+      adminLoginStatus.textContent = "This account is not authorized to access the administrator dashboard.";
+      return;
+    }
+
+    adminActive = true;
+    adminLogin.style.display = "none";
+    adminDashboard.style.display = "block";
+    document.getElementById("adminIdentity").textContent = "Signed in as " + credential.user.email;
+    adminLoginForm.reset();
+    drawAdminEntries();
+    showToast("Welcome back, administrator. ✧");
+  } catch(error) {
+    console.error("Admin login error:",error);
+    adminLoginStatus.textContent = "Sign-in failed. Please check your email and password.";
+  } finally {
+    adminLoginBtn.disabled = false;
+    adminLoginBtn.textContent = "Sign in ✧";
+  }
+});
+
+/* ADMIN LOGOUT */
+adminLogoutBtn.addEventListener("click",async () => {
+  const confirmed = confirm("Are you sure you want to log out?");
+  if (!confirmed) return;
+  adminLogoutBtn.disabled = true;
+
+  try {
+    adminActive = false;
+    await signOut(auth);
+    await signInAnonymously(auth);
+    authReady = true;
+    adminDashboard.style.display = "none";
+    adminLogin.style.display = "block";
+    adminLoginStatus.textContent = "";
+    backupStatus.textContent = "";
+    showToast("You have safely logged out.");
+    history.replaceState(null,"","#home");
+    showSection("home",false);
+  } catch(error) {
+    console.error("Logout error:",error);
+    showToast("There was a problem logging out.");
+  } finally {
+    adminLogoutBtn.disabled = false;
+  }
+});
+
+/* FIREBASE CONNECTION */
+async function startUniverse() {
+  try {
+    await signInAnonymously(auth);
+    authReady = true;
+    formStatus.textContent = "Connected. Your words are welcome here.";
+
+    const publishedQuery = query(entriesRef,where("status","==","published"));
+    onSnapshot(publishedQuery,snapshot => {
+      const firestoreEntries = snapshot.docs.map(document => ({
+        id:document.id,...document.data()
+      }));
+
+      /* Preserve a just-submitted entry while the listener catches up. */
+      if (pendingArrivalId && !firestoreEntries.some(entry => entry.id === pendingArrivalId)) {
+        const pendingEntry = allEntries.find(entry => entry.id === pendingArrivalId);
+        if (pendingEntry) firestoreEntries.push(pendingEntry);
+      }
+
+      allEntries = firestoreEntries;
+      updateWeekSelector();
+      drawEntryStars();
+      drawArchives();
+      if (adminActive) drawAdminEntries();
+    },error => {
+      console.error("Firestore listener error:",error);
+      skyStatus.textContent = "We couldn't load the star map.";
+      formStatus.textContent = "There was a problem connecting to our universe.";
+    });
+  } catch(error) {
+    console.error("Firebase connection error:",error);
+    skyStatus.textContent = "Connection unavailable.";
+    formStatus.textContent = "Please check your internet connection.";
+  }
+}
+
+/* AUTOMATIC WEEKLY SKY ROTATION */
+let weeklyRotationTimer = null;
+let lastObservedWeek = getWeekKey();
+
+function refreshWeeklySky() {
+  const currentWeek = getWeekKey();
+  if (currentWeek === lastObservedWeek) return;
+  lastObservedWeek = currentWeek;
+
+  if (selectedWeek === "current") {
+    updateWeekSelector();
+    weekSelect.value = "current";
+    drawEntryStars();
+  } else {
+    updateWeekSelector();
+  }
+
+  drawArchives();
+  showToast("A new week, a new sky. Welcome to another chapter. ✧");
+}
+
+function scheduleWeeklyRotation() {
+  if (weeklyRotationTimer !== null) clearTimeout(weeklyRotationTimer);
+  const now = new Date();
+  const nextMonday = new Date(now);
+  const daysUntilMonday = (8 - now.getDay()) % 7 || 7;
+  nextMonday.setDate(now.getDate() + daysUntilMonday);
+  nextMonday.setHours(0,0,0,0);
+  const delay = nextMonday.getTime() - now.getTime();
+
+  weeklyRotationTimer = setTimeout(() => {
+    refreshWeeklySky();
+    scheduleWeeklyRotation();
+  },delay);
+}
+
+document.addEventListener("visibilitychange",() => {
+  if (!document.hidden) {
+    refreshWeeklySky();
+    scheduleWeeklyRotation();
+  }
+});
+window.addEventListener("pageshow",() => {
+  refreshWeeklySky();
+  scheduleWeeklyRotation();
+});
+
+/* START */
+createBackgroundStars();
+drawCancerConstellation();
+updateSkyTransform();
+updateAdminRoute();
+startUniverse();
+scheduleWeeklyRotation();
+</script>
+</body>
+</html>
