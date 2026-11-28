@@ -402,6 +402,76 @@ footer {
 }
 .backup-btn:hover { background:rgba(185,163,255,.24); }
 
+
+/* WISHKEEPER ADMIN CONTROLS */
+.wishkeeper-panel {
+  padding:18px;margin:20px 0;border:1px solid rgba(185,163,255,.28);
+  background:linear-gradient(135deg,rgba(34,25,66,.62),rgba(10,12,29,.72));
+  border-radius:16px;
+}
+.wishkeeper-panel h4 {
+  margin:0 0 8px;color:var(--lavender);font-size:15px;font-weight:500;
+}
+.wishkeeper-panel p {
+  color:var(--muted);font-size:11px;line-height:1.8;margin:0 0 12px;
+}
+.wishkeeper-actions {display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;}
+.wishkeeper-actions button:disabled {opacity:.4;cursor:not-allowed;}
+.wishkeeper-close-btn {
+  background:rgba(170,65,90,.13);color:#ffb5c4;
+  border:1px solid rgba(255,150,175,.28);border-radius:25px;
+  padding:11px 17px;font-size:11px;
+}
+
+
+/* THE WISHKEEPER'S OBSERVATORY */
+.wishkeeper-intro { max-width:650px;margin:0 auto 26px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9; }
+.wishkeeper-shell { max-width:850px;margin:auto;padding:clamp(18px,4vw,30px); }
+.wishkeeper-status { text-align:center;color:var(--lavender);font-size:12px;line-height:1.8;margin:0 0 18px; }
+.wish-category-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 22px; }
+.wish-category { position:relative;display:block;padding:16px 14px;border:1px solid var(--line);border-radius:15px;background:rgba(12,13,30,.72);cursor:pointer;transition:.2s; }
+.wish-category:hover { border-color:rgba(196,174,255,.55);transform:translateY(-2px); }
+.wish-category input { position:absolute;opacity:0;pointer-events:none; }
+.wish-category span { display:block;color:#eee9ff;font-size:12px;line-height:1.5; }
+.wish-category small { display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.5; }
+.wish-category:has(input:checked) { border-color:#c6adff;background:rgba(126,98,190,.2);box-shadow:0 0 22px rgba(166,132,255,.12); }
+.wish-category:has(input:focus-visible) { outline:2px solid #d7c7ff;outline-offset:3px; }
+.wishkeeper-shell label.wish-label { display:block;color:var(--lavender);font-size:12px;margin:12px 0 8px; }
+#wishText { width:100%;min-height:145px;resize:vertical;line-height:1.7;font-family:"Caveat",cursive;font-size:22px; }
+.wish-counter { color:var(--muted);font-size:10px;text-align:right;margin:7px 0 14px; }
+.wish-release-row { display:flex;justify-content:center; }
+#wishReleaseBtn { min-width:190px; }
+.wish-private-note { color:var(--muted);font-size:10px;line-height:1.7;text-align:center;margin:14px auto 0;max-width:560px; }
+#wishThankYou { display:none;margin:20px auto 0;padding:20px;border:1px solid rgba(185,163,255,.28);border-radius:16px;background:rgba(25,22,49,.75);text-align:center;max-width:570px; }
+#wishThankYou.show { display:block;animation:sectionAppear .5s ease; }
+#wishThankYou h3 { margin:0 0 9px;font-size:19px;font-weight:400;color:#e5dbff; }
+#wishThankYou p { margin:0;color:var(--muted);font-size:12px;line-height:1.9; }
+.wish-sky-panel { padding:18px;overflow:hidden;margin-top:22px; }
+.wish-sky-heading { text-align:center;margin:0 0 14px; }
+.wish-sky-heading h3 { font-size:17px;font-weight:400;margin:0 0 6px;color:#e6ddff; }
+.wish-sky-heading p { margin:0;color:var(--muted);font-size:10px;line-height:1.7; }
+#wishSky { position:relative;overflow:hidden;width:100%;height:clamp(220px,38vw,340px);border-radius:15px;border:1px solid rgba(190,169,255,.14);background:radial-gradient(ellipse at 50% 50%,rgba(94,71,151,.26),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(28,42,82,.28),transparent 65%),#070a18;transition:filter 1.5s ease,opacity 2s ease; }
+#wishSky::before,#wishSky::after { content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 18%,#cfc0ff 99%,transparent),radial-gradient(1px 1px at 48% 76%,#fff 99%,transparent),radial-gradient(1px 1px at 90% 66%,#cfc0ff 99%,transparent),radial-gradient(1px 1px at 30% 88%,#fff 99%,transparent);background-size:190px 150px;opacity:.5; }
+#wishSky::after { transform:translate(60px,35px);opacity:.28;background-size:240px 190px; }
+#wishSky.bright { filter:brightness(calc(1 + min(var(--wish-count,0),80) * .006)); }
+.wish-star { position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 5px 2px #e6d8ff,0 0 13px 4px rgba(180,145,255,.85);transform:translate(-50%,-50%) scale(.8);opacity:.9;animation:wishStarTwinkle calc(2.2s + var(--delay,0s)) ease-in-out infinite; }
+.wish-star::after { content:"";position:absolute;inset:-5px;border-radius:50%;background:rgba(182,151,255,.2);filter:blur(5px); }
+.wish-star.new-wish-star { animation:wishStarBirth 1.5s ease-out forwards,wishStarTwinkle 2.8s ease-in-out 1.5s infinite; }
+@keyframes wishStarTwinkle { 0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.72)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.35)} }
+@keyframes wishStarBirth { 0%{opacity:0;transform:translate(-50%,-50%) scale(0)}60%{opacity:1;transform:translate(-50%,-50%) scale(2.2)}100%{opacity:.9;transform:translate(-50%,-50%) scale(1)} }
+#wishSky.closing .wish-star { animation-play-state:paused;box-shadow:0 0 9px 3px #fff,0 0 24px 8px rgba(187,159,255,.95); }
+#wishSky.sealed { filter:brightness(.68) saturate(.8); }
+.wish-sky-count { color:var(--lavender);font-size:11px;text-align:center;margin:13px 0 0; }
+.wish-sky-message { color:var(--muted);font-size:11px;text-align:center;line-height:1.8;margin:8px auto 0;max-width:570px; }
+.wish-particle { position:fixed;z-index:70;pointer-events:none;color:#e9dcff;text-shadow:0 0 8px #c5a7ff;font-size:12px;will-change:transform,opacity; }
+.wish-admin-list { margin-top:16px; }
+.wish-admin-item { padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:13px;background:rgba(10,12,29,.55); }
+.wish-admin-item strong { display:block;color:var(--lavender);font-size:11px;font-weight:500;margin-bottom:6px; }
+.wish-admin-item p { margin:0;color:#e5e0f5;font-family:"Caveat",cursive;font-size:21px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere; }
+.wish-admin-item small { display:block;color:var(--muted);font-size:9px;margin-top:8px; }
+@media(max-width:600px) { .wish-category-grid{grid-template-columns:1fr 1fr;gap:8px}.wish-category{padding:13px 10px}.wish-category span{font-size:11px} }
+@media(prefers-reduced-motion:reduce) { .wish-star,.wish-star.new-wish-star{animation:none!important}.wish-particle{display:none} }
+
 /* MOBILE */
 @media(max-width:600px) {
   nav { align-items:flex-start;flex-direction:column;gap:8px; }
@@ -436,6 +506,7 @@ footer {
     <button type="button" class="nav-link active" data-section="home">Home</button>
     <button type="button" class="nav-link" data-section="starmap">Star Map</button>
     <button type="button" class="nav-link" data-section="submit">Submit</button>
+    <button type="button" class="nav-link" data-section="wishkeeper">Wishkeeper</button>
     <button type="button" class="nav-link" data-section="archives">Archives</button>
     <button type="button" class="nav-link" data-section="about">About</button>
   </div>
@@ -541,6 +612,42 @@ footer {
   </div>
 </section>
 
+
+<section class="public-section" id="wishkeeper">
+  <div class="section-heading">
+    <div class="eyebrow">A once-in-a-universe moment</div>
+    <h2>The Wishkeeper's Observatory</h2>
+    <p>Some wishes are too tender to be spoken aloud. On this one special night, leave yours among the stars.</p>
+  </div>
+  <p class="wishkeeper-intro">Choose the wish you want to release. Your words will be kept private; only a little anonymous star will join our shared sky.</p>
+  <div class="panel wishkeeper-shell">
+    <div class="wishkeeper-status" id="wishEventStatus" aria-live="polite">The Observatory is waiting for its launch night.</div>
+    <form id="wishForm" hidden>
+      <div class="wish-category-grid" role="radiogroup" aria-label="Wish category">
+        <label class="wish-category"><input type="radio" name="wishCategory" value="myself" checked><span>A wish for myself</span><small>Something your heart is hoping for</small></label>
+        <label class="wish-category"><input type="radio" name="wishCategory" value="someone"><span>A wish for someone</span><small>A quiet hope for another soul</small></label>
+        <label class="wish-category"><input type="radio" name="wishCategory" value="tomorrow"><span>A wish for tomorrow</span><small>A little light for what comes next</small></label>
+        <label class="wish-category"><input type="radio" name="wishCategory" value="unsaid"><span>A wish I cannot say aloud</span><small>Words that can stay between you and the universe</small></label>
+      </div>
+      <label class="wish-label" for="wishText">What is your wish?</label>
+      <textarea id="wishText" maxlength="5000" placeholder="Dear universe, if you can hear me..." required></textarea>
+      <div class="wish-counter" id="wishCounter">0 / 5,000 characters</div>
+      <div class="wish-release-row"><button class="primary-btn" id="wishReleaseBtn" type="submit">Release my wish ✧</button></div>
+      <p class="wish-private-note">Your wish is stored privately and can only be read by the administrator. The public wishing sky shows stars only—not your words, name, or category.</p>
+    </form>
+    <div id="wishThankYou" aria-live="polite">
+      <h3>Your wish has found its place among the stars.</h3>
+      <p>Thank you for trusting this little universe with something precious. May the universe be gentle with the wish you have released. You are not alone. — With love, the creator of The Symionosphere</p>
+    </div>
+    <div class="panel wish-sky-panel">
+      <div class="wish-sky-heading"><h3>Our Shared Wishing Sky</h3><p>Every light represents a wish entrusted to the universe.</p></div>
+      <div id="wishSky" role="img" aria-label="A shared sky of anonymous wishing stars"></div>
+      <div class="wish-sky-count" id="wishStarCount">Waiting for the first wish ✧</div>
+      <p class="wish-sky-message" id="wishSkyMessage">When the Observatory opens, every wish released will become a little light here.</p>
+    </div>
+  </div>
+</section>
+
 <section class="public-section" id="archives">
   <div class="section-heading">
     <div class="eyebrow">Nothing gets lost in the universe</div>
@@ -606,6 +713,20 @@ footer {
         Review the messages submitted by visitors. Deleting a message is permanent,
         so please check carefully before confirming.
       </p>
+      <div class="wishkeeper-panel">
+        <h4>The Wishkeeper's Observatory</h4>
+        <p>Manage the one-time launch-night wishing event. Once you close it, it cannot be reopened through this dashboard.</p>
+        <div class="status-line" id="wishkeeperAdminStatus">Checking event status...</div>
+        <div class="wishkeeper-actions">
+          <button class="backup-btn" id="openWishkeeperBtn" type="button" disabled>✧ Open the Observatory</button>
+          <button class="wishkeeper-close-btn" id="closeWishkeeperBtn" type="button" disabled>Let the Last Star Shine</button>
+        </div>
+      </div>
+      <div class="backup-panel wishkeeper-panel">
+        <h4>Private Wishes</h4>
+        <p>Only your administrator account can read these messages. The public wishing sky never receives the wish text.</p>
+        <div id="privateWishAdminList" class="wish-admin-list"><div class="empty-state">Private wishes will appear here when the event begins.</div></div>
+      </div>
       <div class="backup-panel">
         <h4>Universe Backup</h4>
         <p>
@@ -646,7 +767,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
   getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot,
-  query,where,serverTimestamp
+  query,where,serverTimestamp,getDoc,getDocs,setDoc,updateDoc,writeBatch
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 /* FIREBASE CONFIGURATION */
@@ -701,6 +822,22 @@ const adminEntries = document.getElementById("adminEntries");
 const adminLogoutBtn = document.getElementById("adminLogoutBtn");
 const exportBackupBtn = document.getElementById("exportBackupBtn");
 const backupStatus = document.getElementById("backupStatus");
+const wishkeeperAdminStatus = document.getElementById("wishkeeperAdminStatus");
+const openWishkeeperBtn = document.getElementById("openWishkeeperBtn");
+const closeWishkeeperBtn = document.getElementById("closeWishkeeperBtn");
+const wishkeeperSettingsRef = doc(db,"siteSettings","wishkeeper");
+const wishForm = document.getElementById("wishForm");
+const wishText = document.getElementById("wishText");
+const wishCounter = document.getElementById("wishCounter");
+const wishReleaseBtn = document.getElementById("wishReleaseBtn");
+const wishEventStatus = document.getElementById("wishEventStatus");
+const wishSky = document.getElementById("wishSky");
+const wishStarCount = document.getElementById("wishStarCount");
+const wishSkyMessage = document.getElementById("wishSkyMessage");
+const wishThankYou = document.getElementById("wishThankYou");
+const privateWishAdminList = document.getElementById("privateWishAdminList");
+const wishStarsRef = collection(db,"wishStars");
+const privateWishesRef = collection(db,"privateWishes");
 
 const publicSections = [...document.querySelectorAll(".public-section")];
 const navButtons = [...document.querySelectorAll(".nav-link")];
@@ -709,6 +846,12 @@ let allEntries = [];
 let selectedWeek = "current";
 let authReady = false;
 let adminActive = false;
+let wishEventIsOpen = false;
+let wishEventIsClosed = false;
+let wishStarsUnsubscribe = null;
+let wishSettingsUnsubscribe = null;
+let wishStarDocs = [];
+let newestWishStarId = null;
 
 /* STAR MAP VIEW STATE */
 const MIN_ZOOM = 1;
@@ -1666,6 +1809,340 @@ function exportBackup() {
 }
 exportBackupBtn.addEventListener("click",exportBackup);
 
+
+/* WISHKEEPER'S OBSERVATORY — PRIVATE WISH + PUBLIC STAR */
+function setWishEventState(settings = {}) {
+  wishEventIsOpen = settings.isOpen === true && settings.isClosed !== true;
+  wishEventIsClosed = settings.isClosed === true;
+  wishForm.hidden = !wishEventIsOpen;
+
+  if (wishEventIsClosed) {
+    wishEventStatus.textContent = "The Observatory has closed. Every wish entrusted to it remains private; the final constellation stays here as a quiet memory.";
+    wishSky.classList.add("closing");
+    window.setTimeout(() => wishSky.classList.add("sealed"),1800);
+    wishSkyMessage.textContent = "The last star has shone. The Observatory is now closed forever, but its constellation remains.";
+  } else if (wishEventIsOpen) {
+    wishEventStatus.textContent = "✧ The Observatory is open. Take a breath, make a wish, and release it when you are ready.";
+    wishSky.classList.remove("closing","sealed");
+    wishSkyMessage.textContent = "Your words stay private. Only your star joins this shared sky.";
+  } else {
+    wishEventStatus.textContent = "The Observatory has not opened yet. It will appear here for one special launch-night event.";
+    wishSkyMessage.textContent = "When the Observatory opens, every wish released will become a little light here.";
+  }
+}
+
+function drawWishStars() {
+  wishSky.replaceChildren();
+  const fragment = document.createDocumentFragment();
+  wishStarDocs.forEach(starData => {
+    const x = Number(starData.x);
+    const y = Number(starData.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const star = document.createElement("span");
+    star.className = "wish-star" + (starData.id === newestWishStarId ? " new-wish-star" : "");
+    star.style.setProperty("--x",`${Math.max(0,Math.min(100,x / 10))}%`);
+    star.style.setProperty("--y",`${Math.max(0,Math.min(100,y / 10))}%`);
+    star.style.setProperty("--delay",`${(stableHash(starData.id) % 50) / 10}s`);
+    star.setAttribute("aria-hidden","true");
+    fragment.appendChild(star);
+  });
+  wishSky.appendChild(fragment);
+  wishSky.style.setProperty("--wish-count",String(wishStarDocs.length));
+  wishSky.classList.toggle("bright",wishStarDocs.length > 0);
+  wishStarCount.textContent = wishStarDocs.length
+    ? `${wishStarDocs.length.toLocaleString()} ${wishStarDocs.length === 1 ? "wish" : "wishes"} released into our sky ✧`
+    : "Waiting for the first wish ✧";
+  if (newestWishStarId) {
+    const arrivedId = newestWishStarId;
+    window.setTimeout(() => {
+      if (newestWishStarId === arrivedId) {
+        newestWishStarId = null;
+        const arrived = wishSky.querySelector(".new-wish-star");
+        if (arrived) arrived.classList.remove("new-wish-star");
+      }
+    },1700);
+  }
+}
+
+function subscribeWishkeeper() {
+  if (wishSettingsUnsubscribe) wishSettingsUnsubscribe();
+  if (wishStarsUnsubscribe) wishStarsUnsubscribe();
+
+  wishSettingsUnsubscribe = onSnapshot(wishkeeperSettingsRef,snapshot => {
+    setWishEventState(snapshot.exists() ? snapshot.data() : {});
+  },error => {
+    console.error("Wishkeeper status listener error:",error);
+    wishEventStatus.textContent = "The Observatory status could not be loaded. Please refresh when your connection is available.";
+  });
+
+  wishStarsUnsubscribe = onSnapshot(wishStarsRef,snapshot => {
+    wishStarDocs = snapshot.docs.map(item => ({id:item.id,...item.data()}));
+    drawWishStars();
+  },error => {
+    console.error("Wish star listener error:",error);
+    wishSkyMessage.textContent = "The wishing sky could not connect. Please refresh the page.";
+  });
+}
+
+function createWishParticles(source) {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rect = source.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+  const symbols = ["✧","·","✦","⋆","✧"];
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement("span");
+    particle.className = "wish-particle";
+    particle.textContent = symbols[i % symbols.length];
+    particle.style.left = `${originX}px`;
+    particle.style.top = `${originY}px`;
+    document.body.appendChild(particle);
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 35 + Math.random() * 145;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance - 45;
+    const animation = particle.animate([
+      {transform:"translate(-50%,-50%) scale(.5)",opacity:1},
+      {transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(0)`,opacity:0}
+    ],{duration:850 + Math.random() * 550,easing:"cubic-bezier(.12,.7,.25,1)"});
+    animation.finished.then(() => particle.remove(),() => particle.remove());
+  }
+}
+
+async function animateWishShootingStar(destinationX,destinationY,sourceElement) {
+  const rect = sourceElement.getBoundingClientRect();
+  const startX = rect.left + rect.width / 2;
+  const startY = rect.top + rect.height / 2;
+  const skyRect = wishSky.getBoundingClientRect();
+  const endX = skyRect.left + skyRect.width * (destinationX / 1000);
+  const endY = skyRect.top + skyRect.height * (destinationY / 1000);
+  shootingStar.style.left = `${startX}px`;
+  shootingStar.style.top = `${startY}px`;
+  shootingStar.style.opacity = "1";
+  if (typeof shootingStar.animate === "function") {
+    const animation = shootingStar.animate([
+      {left:`${startX}px`,top:`${startY}px`,opacity:0,transform:"translate(-50%,-50%) rotate(-22deg) scale(.5)"},
+      {left:`${(startX + endX) / 2}px`,top:`${(startY + endY) / 2}px`,opacity:1,transform:"translate(-50%,-50%) rotate(-22deg) scale(1)"},
+      {left:`${endX}px`,top:`${endY}px`,opacity:1,transform:"translate(-50%,-50%) rotate(-22deg) scale(.8)"}
+    ],{duration:1150,easing:"cubic-bezier(.2,.65,.3,1)"});
+    await animation.finished.catch(() => {});
+  } else {
+    await new Promise(resolve => setTimeout(resolve,900));
+  }
+  shootingStar.style.opacity = "0";
+}
+
+wishText.addEventListener("input",() => {
+  wishCounter.textContent = `${Array.from(wishText.value).length.toLocaleString()} / 5,000 characters`;
+});
+
+wishForm.addEventListener("submit",async event => {
+  event.preventDefault();
+  if (!authReady || !auth.currentUser) {
+    showToast("The universe is still connecting. Please try again.");
+    return;
+  }
+  if (!wishEventIsOpen || wishEventIsClosed) {
+    setWishEventState({isOpen:false,isClosed:wishEventIsClosed});
+    return;
+  }
+  const wish = wishText.value.trim();
+  const category = wishForm.querySelector('input[name="wishCategory"]:checked')?.value;
+  const allowedCategories = ["myself","someone","tomorrow","unsaid"];
+  if (!wish || !allowedCategories.includes(category)) {
+    showToast("Please write your wish and choose a category.");
+    return;
+  }
+  if (new TextEncoder().encode(wish).length > 5120) {
+    showToast("This wish is too long. Please keep it within 5 KB.");
+    return;
+  }
+
+  wishReleaseBtn.disabled = true;
+  wishReleaseBtn.textContent = "Releasing your wish...";
+  wishEventStatus.textContent = "Your wish is becoming stardust...";
+  createWishParticles(wishText);
+
+  const x = Math.round(45 + Math.random() * 910);
+  const y = Math.round(55 + Math.random() * 890);
+  try {
+    const batch = writeBatch(db);
+    const privateWishRef = doc(privateWishesRef);
+    const publicStarRef = doc(wishStarsRef);
+    batch.set(privateWishRef,{wish,category,createdAt:serverTimestamp()});
+    batch.set(publicStarRef,{x,y,createdAt:serverTimestamp()});
+    await batch.commit();
+
+    newestWishStarId = publicStarRef.id;
+    wishForm.reset();
+    wishCounter.textContent = "0 / 5,000 characters";
+    wishThankYou.classList.add("show");
+    wishThankYou.scrollIntoView({behavior:"smooth",block:"nearest"});
+    await animateWishShootingStar(x,y,wishReleaseBtn);
+    showToast("Your wish has become a star. ✧");
+  } catch(error) {
+    console.error("Wish submission error:",error);
+    if (error.code === "permission-denied") {
+      wishEventIsOpen = false;
+      wishEventStatus.textContent = "The Observatory may have closed. Your wish was not submitted.";
+    } else {
+      wishEventStatus.textContent = "Your wish could not be released. Please check your connection and try again.";
+    }
+    showToast("We couldn't release your wish. Nothing was submitted—please try again.");
+  } finally {
+    wishReleaseBtn.disabled = false;
+    wishReleaseBtn.textContent = "Release my wish ✧";
+  }
+});
+
+async function loadPrivateWishesForAdmin() {
+  if (!adminActive || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
+  privateWishAdminList.innerHTML = '<div class="empty-state">Gathering private wishes...</div>';
+  try {
+    const snapshot = await getDocs(privateWishesRef);
+    if (snapshot.empty) {
+      privateWishAdminList.innerHTML = '<div class="empty-state">No wishes have been released yet.</div>';
+      return;
+    }
+    const wishes = snapshot.docs.map(item => ({id:item.id,...item.data()}));
+    wishes.sort((a,b) => {
+      const aTime = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+      const bTime = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+      return bTime - aTime;
+    });
+    privateWishAdminList.replaceChildren();
+    wishes.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "wish-admin-item";
+      const heading = document.createElement("strong");
+      const categories = {myself:"A wish for myself",someone:"A wish for someone",tomorrow:"A wish for tomorrow",unsaid:"A wish I cannot say aloud"};
+      heading.textContent = categories[item.category] || "A private wish";
+      const paragraph = document.createElement("p");
+      paragraph.textContent = item.wish || "";
+      const date = document.createElement("small");
+      date.textContent = item.createdAt?.toDate ? item.createdAt.toDate().toLocaleString() : "Date unavailable";
+      card.append(heading,paragraph,date);
+      privateWishAdminList.appendChild(card);
+    });
+  } catch(error) {
+    console.error("Private wishes load error:",error);
+    privateWishAdminList.innerHTML = '<div class="empty-state">Unable to load private wishes. Check administrator access and Firestore rules.</div>';
+  }
+}
+
+
+/* WISHKEEPER EVENT ADMIN CONTROLS */
+async function refreshWishkeeperControls() {
+  if (!adminActive || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
+
+  wishkeeperAdminStatus.textContent = "Checking event status...";
+  openWishkeeperBtn.disabled = true;
+  closeWishkeeperBtn.disabled = true;
+
+  try {
+    let settingsSnapshot = await getDoc(wishkeeperSettingsRef);
+
+    // Create the event settings document once, initially closed and not yet used.
+    if (!settingsSnapshot.exists()) {
+      await setDoc(wishkeeperSettingsRef,{
+        isOpen:false,
+        isClosed:false,
+        openedAt:null,
+        closedAt:null
+      });
+      settingsSnapshot = await getDoc(wishkeeperSettingsRef);
+    }
+
+    const settings = settingsSnapshot.data() || {};
+
+    if (settings.isClosed === true) {
+      wishkeeperAdminStatus.textContent = "✧ Permanently closed. The final wishing sky is preserved.";
+      openWishkeeperBtn.disabled = true;
+      closeWishkeeperBtn.disabled = true;
+    } else if (settings.isOpen === true) {
+      wishkeeperAdminStatus.textContent = "✧ The Observatory is OPEN. Visitors may release their wishes.";
+      openWishkeeperBtn.disabled = true;
+      closeWishkeeperBtn.disabled = false;
+    } else {
+      wishkeeperAdminStatus.textContent = "The Observatory has not opened yet.";
+      openWishkeeperBtn.disabled = false;
+      closeWishkeeperBtn.disabled = true;
+    }
+  } catch(error) {
+    console.error("Wishkeeper settings error:",error);
+    wishkeeperAdminStatus.textContent = "Unable to load event settings. Check your Firestore rules and connection.";
+    openWishkeeperBtn.disabled = true;
+    closeWishkeeperBtn.disabled = true;
+  }
+}
+
+openWishkeeperBtn.addEventListener("click",async () => {
+  if (!adminActive || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
+
+  const confirmed = confirm("Open The Wishkeeper's Observatory for launch night? This event is intended to happen only once.");
+  if (!confirmed) return;
+
+  openWishkeeperBtn.disabled = true;
+  wishkeeperAdminStatus.textContent = "Opening the Observatory...";
+
+  try {
+    const snapshot = await getDoc(wishkeeperSettingsRef);
+    if (!snapshot.exists()) {
+      await setDoc(wishkeeperSettingsRef,{isOpen:false,isClosed:false,openedAt:null,closedAt:null});
+    }
+    const latest = await getDoc(wishkeeperSettingsRef);
+    if (!latest.exists() || latest.data().isClosed === true) {
+      throw new Error("The Observatory has already been permanently closed.");
+    }
+    if (latest.data().isOpen === true) {
+      await refreshWishkeeperControls();
+      return;
+    }
+
+    await updateDoc(wishkeeperSettingsRef,{
+      isOpen:true,
+      isClosed:false,
+      openedAt:serverTimestamp()
+    });
+    await refreshWishkeeperControls();
+    showToast("The Wishkeeper's Observatory is now open. ✧");
+  } catch(error) {
+    console.error("Unable to open Wishkeeper event:",error);
+    wishkeeperAdminStatus.textContent = "The Observatory could not be opened. Please check your connection and rules.";
+    openWishkeeperBtn.disabled = false;
+  }
+});
+
+closeWishkeeperBtn.addEventListener("click",async () => {
+  if (!adminActive || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
+
+  const confirmed = confirm("Are you sure? 'Let the Last Star Shine' will permanently close the Observatory. Visitors will no longer be able to submit wishes, and the event cannot be reopened through this dashboard.");
+  if (!confirmed) return;
+
+  closeWishkeeperBtn.disabled = true;
+  wishkeeperAdminStatus.textContent = "Letting the last star shine...";
+
+  try {
+    const snapshot = await getDoc(wishkeeperSettingsRef);
+    if (!snapshot.exists() || snapshot.data().isOpen !== true || snapshot.data().isClosed === true) {
+      await refreshWishkeeperControls();
+      return;
+    }
+
+    await updateDoc(wishkeeperSettingsRef,{
+      isOpen:false,
+      isClosed:true,
+      closedAt:serverTimestamp()
+    });
+    await refreshWishkeeperControls();
+    showToast("The Observatory has closed. The last star will remain in memory. ✧");
+  } catch(error) {
+    console.error("Unable to close Wishkeeper event:",error);
+    wishkeeperAdminStatus.textContent = "The Observatory could not be closed. Please try again.";
+    closeWishkeeperBtn.disabled = false;
+  }
+});
+
 /* ADMIN LOGIN */
 adminLoginForm.addEventListener("submit",async event => {
   event.preventDefault();
@@ -1691,6 +2168,8 @@ adminLoginForm.addEventListener("submit",async event => {
     document.getElementById("adminIdentity").textContent = "Signed in as " + credential.user.email;
     adminLoginForm.reset();
     drawAdminEntries();
+    await refreshWishkeeperControls();
+    await loadPrivateWishesForAdmin();
     showToast("Welcome back, administrator. ✧");
   } catch(error) {
     console.error("Admin login error:",error);
@@ -1732,6 +2211,7 @@ async function startUniverse() {
   try {
     await signInAnonymously(auth);
     authReady = true;
+    subscribeWishkeeper();
     formStatus.textContent = "Connected. Your words are welcome here.";
 
     const publishedQuery = query(entriesRef,where("status","==","published"));
