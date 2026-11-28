@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -223,6 +222,14 @@ h1 {
 .form-panel input,.form-panel textarea { width:100%;font-size:13px; }
 .form-panel textarea { min-height:180px;resize:vertical;line-height:1.7; }
 .handwriting { font-family:"Caveat",cursive !important;font-size:21px !important; }
+
+/* VISIBLE CHARACTER COUNTER */
+.character-counter {
+  margin:8px 0 0;text-align:right;color:var(--muted);
+  font-size:11px;font-variant-numeric:tabular-nums;
+}
+.character-counter.over-limit { color:#ff9eaf; }
+
 .form-note {
   color:var(--muted);font-size:11px;line-height:1.7;margin:12px 0 18px;
 }
@@ -519,6 +526,11 @@ footer {
       <input id="entryTitle" maxlength="300" placeholder="A little title for your star..." required>
       <label for="entryMessage">Your message</label>
       <textarea id="entryMessage" class="handwriting" placeholder="Dear universe..." required></textarea>
+
+      <!-- Visible counter shows characters only -->
+      <p class="character-counter" id="entryCharacterCounter" aria-live="polite">0 characters</p>
+
+      <p class="form-note">      </p>
       <p class="form-note">
         Your message will be visible to visitors of The Symionosphere.
         Please avoid sharing private information that you would not want others to see.
@@ -663,6 +675,7 @@ const entryMessage = document.getElementById("entryMessage");
 const anonymousCheck = document.getElementById("anonymousCheck");
 const submitBtn = document.getElementById("submitBtn");
 const formStatus = document.getElementById("formStatus");
+const entryCharacterCounter = document.getElementById("entryCharacterCounter");
 const weekSelect = document.getElementById("weekSelect");
 const entryStars = document.getElementById("entryStars");
 const cancerStars = document.getElementById("cancerStars");
@@ -911,6 +924,51 @@ sky.addEventListener("click",event => {
     event.stopPropagation();
   }
 },true);
+
+/* ENTRY SIZE LIMIT — 5 KiB (5,120 bytes) */
+const MAX_ENTRY_BYTES = 5 * 1024;
+
+function getEntryPayloadBytes(name,title,message,isAnonymous) {
+  /* Count the visitor-written text in UTF-8 bytes; the anonymous label is system-generated. */
+  const payloadText = [isAnonymous ? "" : name,title,message].join("\n");
+  return new TextEncoder().encode(payloadText).length;
+}
+
+/*
+  VISIBLE CHARACTER COUNTER + HIDDEN BYTE CHECK
+
+  The visitor sees the number of characters in the message.
+  The actual 5 KB UTF-8 limit still checks the combined
+  title, message, and optional name in the background.
+*/
+function updateEntryByteCounter() {
+  const name = anonymousCheck.checked
+    ? "Anonymous"
+    : (entryName.value.trim() || "A fellow Symion");
+
+  const title = entryTitle.value.trim();
+  const message = entryMessage.value;
+
+  // Show only the live character count for the message.
+  const characters = Array.from(message).length;
+
+  // Keep the combined 5 KB UTF-8 byte check in the background.
+  const bytes = getEntryPayloadBytes(
+    name,
+    title,
+    message.trim(),
+    anonymousCheck.checked
+  );
+
+  const overLimit = bytes > MAX_ENTRY_BYTES;
+
+  entryCharacterCounter.textContent =
+    `${characters.toLocaleString()} ${characters === 1 ? "character" : "characters"}` +
+    (overLimit ? " — Entry is over the allowed size." : "");
+
+  entryCharacterCounter.classList.toggle("over-limit",overLimit);
+  entryCharacterCounter.setAttribute("aria-invalid",String(overLimit));
+}
 
 /* WEEK CALCULATION */
 function getWeekKey(date = new Date()) {
@@ -1407,6 +1465,16 @@ entryForm.addEventListener("submit",async event => {
     return;
   }
 
+  /* Hidden 5 KB UTF-8 byte validation remains active. */
+  const entryBytes = getEntryPayloadBytes(name,title,message,anonymous);
+  if (entryBytes > MAX_ENTRY_BYTES) {
+    const excess = entryBytes - MAX_ENTRY_BYTES;
+    showToast(`Your entry is ${excess.toLocaleString()} bytes over the 5 KB limit.`);
+    formStatus.textContent = "Please shorten your title, message, or name before sending.";
+    updateEntryByteCounter();
+    return;
+  }
+
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending your star...";
   formStatus.textContent = "Sending your message into our universe...";
@@ -1445,6 +1513,7 @@ entryForm.addEventListener("submit",async event => {
     entryForm.reset();
     anonymousCheck.checked = true;
     entryName.disabled = true;
+    updateEntryByteCounter();
 
     formStatus.textContent = "Your message has been sent. Watch your star find its place.";
     showToast("Your message has entered our universe. ✧");
@@ -1467,8 +1536,15 @@ entryForm.addEventListener("submit",async event => {
 anonymousCheck.addEventListener("change",() => {
   entryName.disabled = anonymousCheck.checked;
   if (anonymousCheck.checked) entryName.value = "";
+  updateEntryByteCounter();
 });
+
+[entryName,entryTitle,entryMessage].forEach(field => {
+  field.addEventListener("input",updateEntryByteCounter);
+});
+
 entryName.disabled = true;
+updateEntryByteCounter();
 
 /* ESCAPE USER CONTENT IN ADMIN VIEW */
 function escapeHTML(value) {
