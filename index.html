@@ -416,9 +416,9 @@ footer {
 .little-hello-launcher.visible {display:flex;}
 /* Grand first appearance: a small celestial awakening across the screen. */
 .little-hello-launcher.visible.materializing {
-  animation:helloGrandMaterialize 7.4s cubic-bezier(.16,.78,.2,1) both,
-            helloFloat 4.2s ease-in-out 7.4s infinite,
-            helloLauncherGlow 3.8s ease-in-out 7.4s infinite;
+  animation:helloGrandMaterialize 8.2s cubic-bezier(.16,.78,.2,1) both,
+            helloFloat 4.8s ease-in-out 8.2s infinite,
+            helloLauncherGlow 4.2s ease-in-out 8.2s infinite;
 }
 .little-hello-launcher.visible.settled {
   animation:helloFloat 3.8s ease-in-out infinite,
@@ -435,17 +435,19 @@ footer {
 .little-hello-cosmic-bloom {
   position:fixed;inset:0;z-index:44;pointer-events:none;overflow:hidden;
   opacity:0;background:
-    radial-gradient(ellipse at 82% 84%,rgba(174,145,255,.25),transparent 27%),
-    radial-gradient(ellipse at 50% 50%,rgba(104,82,168,.13),transparent 55%),
-    radial-gradient(ellipse at 18% 20%,rgba(190,169,255,.15),transparent 24%);
-  animation:helloCosmicBloom 7.4s ease-out both;
+    radial-gradient(ellipse at 50% 48%,rgba(203,181,255,.24),transparent 20%),
+    radial-gradient(ellipse at 82% 84%,rgba(174,145,255,.28),transparent 32%),
+    radial-gradient(ellipse at 50% 50%,rgba(104,82,168,.19),transparent 58%),
+    radial-gradient(ellipse at 18% 20%,rgba(190,169,255,.2),transparent 28%),
+    linear-gradient(180deg,rgba(13,10,31,.08),rgba(7,8,22,.2));
+  animation:helloCosmicBloom 8.2s cubic-bezier(.2,.7,.25,1) both;
 }
 .little-hello-cosmic-bloom::before,.little-hello-cosmic-bloom::after {
   content:"✦     ·       ✧         ·      ✦       ·        ✧";
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   color:rgba(235,224,255,.8);font-size:clamp(16px,3vw,30px);letter-spacing:clamp(8px,3vw,30px);
   text-shadow:0 0 12px #c5aaff,0 0 34px #9875e8;
-  animation:helloCosmicDust 7.4s ease-out both;
+  animation:helloCosmicDust 8.2s cubic-bezier(.18,.72,.22,1) both;
 }
 .little-hello-cosmic-bloom::after {content:"·       ✧       ·        ✦       ·       ✧";transform:rotate(-18deg);font-size:clamp(12px,2vw,22px);animation-delay:.25s;}
 @keyframes helloCosmicBloom {
@@ -456,10 +458,11 @@ footer {
   100%{opacity:0;backdrop-filter:blur(0)}
 }
 @keyframes helloCosmicDust {
-  0%{opacity:0;transform:scale(.3) rotate(-22deg);filter:blur(8px)}
-  28%{opacity:.9;transform:scale(.82) rotate(0);filter:blur(1px)}
-  52%{opacity:.7;transform:scale(1.2) rotate(12deg);filter:blur(0)}
-  100%{opacity:0;transform:scale(1.7) rotate(28deg);filter:blur(5px)}
+  0%{opacity:0;transform:scale(.22) rotate(-28deg);filter:blur(12px)}
+  24%{opacity:.95;transform:scale(.78) rotate(-4deg);filter:blur(2px)}
+  48%{opacity:.78;transform:scale(1.16) rotate(10deg);filter:blur(0)}
+  72%{opacity:.38;transform:scale(1.42) rotate(20deg);filter:blur(1px)}
+  100%{opacity:0;transform:scale(1.8) rotate(32deg);filter:blur(7px)}
 }
 .little-hello-launcher.visible.settled::before {animation:none;opacity:0;}
 .little-hello-sticker {
@@ -1921,6 +1924,8 @@ exportBackupBtn.addEventListener("click",exportBackup);
 /* THE LITTLE HELLO — PUBLIC EVENT + DEVICE-SPECIFIC READ STATE */
 const LITTLE_HELLO_READ_KEY = "symionosphere-little-hello-read-v1";
 let littleHelloIsOpen = false;
+// Reset on every page load: an unread active greeting gets its entrance again.
+let littleHelloEntrancePlayedThisLoad = false;
 
 function getLittleHelloReadEvents() {
   try {
@@ -1970,7 +1975,7 @@ function playLittleHelloCosmicEntrance() {
   bloom.className = "little-hello-cosmic-bloom";
   bloom.setAttribute("aria-hidden", "true");
   document.body.appendChild(bloom);
-  window.setTimeout(() => bloom.remove(), 7800);
+  window.setTimeout(() => bloom.remove(), 8600);
 }
 
 function renderLittleHello(settings = {}) {
@@ -1988,29 +1993,23 @@ function renderLittleHello(settings = {}) {
 
   const eventId = String(settings.eventId);
   const sameEvent = littleHelloLauncher.dataset.eventId === eventId;
-  const isAlreadyMaterializing = sameEvent && littleHelloLauncher.classList.contains("materializing");
-  // Versioned appearance key: replay the grand entrance once for this
-  // corrected animation build, even if an earlier build marked it as seen.
-  const seenKey = `symionosphere_little_hello_seen_v2_${eventId}`;
-  let hasSeenAppearance = false;
-  try { hasSeenAppearance = localStorage.getItem(seenKey) === "1"; }
-  catch(error) { console.warn("Could not read Little Hello appearance state:",error); }
 
   littleHelloLauncher.dataset.eventId = eventId;
   littleHelloLauncher.classList.add("visible");
   littleHelloLauncher.classList.remove("dismissing");
-  if (!isAlreadyMaterializing) {
+
+  // Play automatically as the site opens, as soon as the active greeting
+  // arrives from Firestore. Repeated snapshots won't restart it, but every
+  // fresh page load gets a new dreamy entrance on that device.
+  if (!littleHelloEntrancePlayedThisLoad) {
+    littleHelloEntrancePlayedThisLoad = true;
     littleHelloLauncher.classList.remove("materializing","settled");
-    // The grand entrance is intentional and is not suppressed by the
-    // device's reduced-motion preference.
-    if (hasSeenAppearance) {
-      littleHelloLauncher.classList.add("settled");
-    } else {
-      littleHelloLauncher.classList.add("materializing");
-      playLittleHelloCosmicEntrance();
-      try { localStorage.setItem(seenKey,"1"); }
-      catch(error) { console.warn("Could not save Little Hello appearance state:",error); }
-    }
+    void littleHelloLauncher.offsetWidth;
+    littleHelloLauncher.classList.add("materializing");
+    playLittleHelloCosmicEntrance();
+  } else if (!sameEvent && !littleHelloLauncher.classList.contains("materializing")) {
+    littleHelloLauncher.classList.remove("materializing","settled");
+    littleHelloLauncher.classList.add("settled");
   }
 
   setHelloArtwork(littleHelloStickerDisplay,settings.stickerUrl || "","✉️");
