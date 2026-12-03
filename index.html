@@ -565,10 +565,11 @@ footer {
 .little-hello-preview strong {display:block;color:#e7dcff;font-size:12px;margin-bottom:7px;}
 .little-hello-preview p {white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:11px;line-height:1.8;margin:0;}
 @media(prefers-reduced-motion:reduce) {
-  .little-hello-launcher,.little-hello-launcher::before,.little-hello-launcher::after,.little-hello-cosmic-bloom,.little-hello-card-art,.little-hello-backdrop::before,.little-hello-backdrop::after {animation:none!important;}
-  .little-hello-launcher.visible {opacity:1;filter:none;transform:none;}
+  /* Keep The Little Hello's requested grand entrance intact.
+     Reduced-motion preferences continue to apply to the message modal. */
+  .little-hello-card-art,.little-hello-backdrop::before,.little-hello-backdrop::after {animation:none!important;}
   .little-hello-card,.little-hello-card h3,.little-hello-card-message,.little-hello-read-btn,.little-hello-backdrop.show {animation:none!important;}
-  .little-hello-backdrop.dismissing .little-hello-card,.little-hello-launcher.dismissing {animation:none!important;}
+  .little-hello-backdrop.dismissing .little-hello-card {animation:none!important;}
 }
 
 /* MOBILE */
@@ -1988,7 +1989,9 @@ function renderLittleHello(settings = {}) {
   const eventId = String(settings.eventId);
   const sameEvent = littleHelloLauncher.dataset.eventId === eventId;
   const isAlreadyMaterializing = sameEvent && littleHelloLauncher.classList.contains("materializing");
-  const seenKey = `symionosphere_little_hello_seen_${eventId}`;
+  // Versioned appearance key: replay the grand entrance once for this
+  // corrected animation build, even if an earlier build marked it as seen.
+  const seenKey = `symionosphere_little_hello_seen_v2_${eventId}`;
   let hasSeenAppearance = false;
   try { hasSeenAppearance = localStorage.getItem(seenKey) === "1"; }
   catch(error) { console.warn("Could not read Little Hello appearance state:",error); }
@@ -1998,8 +2001,9 @@ function renderLittleHello(settings = {}) {
   littleHelloLauncher.classList.remove("dismissing");
   if (!isAlreadyMaterializing) {
     littleHelloLauncher.classList.remove("materializing","settled");
-    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (hasSeenAppearance || reduceMotion) {
+    // The grand entrance is intentional and is not suppressed by the
+    // device's reduced-motion preference.
+    if (hasSeenAppearance) {
       littleHelloLauncher.classList.add("settled");
     } else {
       littleHelloLauncher.classList.add("materializing");
