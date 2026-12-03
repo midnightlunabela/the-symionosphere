@@ -416,9 +416,9 @@ footer {
 .little-hello-launcher.visible {display:flex;}
 /* Grand first appearance: a small celestial awakening across the screen. */
 .little-hello-launcher.visible.materializing {
-  animation:helloGrandMaterialize 8.2s cubic-bezier(.16,.78,.2,1) both,
-            helloFloat 4.8s ease-in-out 8.2s infinite,
-            helloLauncherGlow 4.2s ease-in-out 8.2s infinite;
+  animation:helloGrandMaterialize 12s cubic-bezier(.16,.78,.2,1) both,
+            helloFloat 4.8s ease-in-out 12s infinite,
+            helloLauncherGlow 4.2s ease-in-out 12s infinite;
 }
 .little-hello-launcher.visible.settled {
   animation:helloFloat 3.8s ease-in-out infinite,
@@ -430,7 +430,7 @@ footer {
   background:radial-gradient(ellipse at center,rgba(194,169,255,.42) 0%,rgba(157,127,237,.2) 36%,transparent 72%);
   filter:blur(13px);
 }
-.little-hello-launcher.visible.materializing::before {animation:helloAuraGather 7.4s ease-out both;}
+.little-hello-launcher.visible.materializing::before {animation:helloAuraGather 11s ease-out both;}
 /* Full-screen stardust bloom is created only for a first-time event reveal. */
 .little-hello-cosmic-bloom {
   position:fixed;inset:0;z-index:44;pointer-events:none;overflow:hidden;
@@ -440,16 +440,16 @@ footer {
     radial-gradient(ellipse at 50% 50%,rgba(104,82,168,.19),transparent 58%),
     radial-gradient(ellipse at 18% 20%,rgba(190,169,255,.2),transparent 28%),
     linear-gradient(180deg,rgba(13,10,31,.08),rgba(7,8,22,.2));
-  animation:helloCosmicBloom 8.2s cubic-bezier(.2,.7,.25,1) both;
+  animation:helloCosmicBloom 12s cubic-bezier(.2,.7,.25,1) both;
 }
 .little-hello-cosmic-bloom::before,.little-hello-cosmic-bloom::after {
   content:"✦     ·       ✧         ·      ✦       ·        ✧";
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   color:rgba(235,224,255,.8);font-size:clamp(16px,3vw,30px);letter-spacing:clamp(8px,3vw,30px);
   text-shadow:0 0 12px #c5aaff,0 0 34px #9875e8;
-  animation:helloCosmicDust 8.2s cubic-bezier(.18,.72,.22,1) both;
+  animation:helloCosmicDust 12s cubic-bezier(.18,.72,.22,1) both;
 }
-.little-hello-cosmic-bloom::after {content:"·       ✧       ·        ✦       ·       ✧";transform:rotate(-18deg);font-size:clamp(12px,2vw,22px);animation-delay:.25s;}
+.little-hello-cosmic-bloom::after {content:"·       ✧       ·        ✦       ·       ✧";transform:rotate(-18deg);font-size:clamp(12px,2vw,22px);animation-delay:.35s;}
 @keyframes helloCosmicBloom {
   0%,12%{opacity:0;backdrop-filter:blur(0)}
   32%{opacity:.92;backdrop-filter:blur(2px)}
@@ -477,7 +477,7 @@ footer {
   content:"✧";position:absolute;right:-6px;top:-11px;color:#f0e7ff;font-size:21px;
   text-shadow:0 0 12px #c7aaff;opacity:0;
 }
-.little-hello-launcher.visible.materializing::after {animation:helloSparkle 2.1s ease-in-out 6.2s infinite;}
+.little-hello-launcher.visible.materializing::after {animation:helloSparkle 2.1s ease-in-out 9.5s infinite;}
 .little-hello-launcher.visible.settled::after {opacity:.65;animation:helloSparkle 2.5s ease-in-out infinite;}
 @keyframes helloGrandMaterialize {
   0% {opacity:0;transform:translateY(28px) scale(.42) rotate(-12deg);filter:blur(22px);box-shadow:0 0 0 rgba(171,140,255,0)}
@@ -521,17 +521,23 @@ footer {
 @keyframes helloBackdropIn {from{opacity:0}to{opacity:1}}
 @keyframes helloOrbit {0%,100%{opacity:.12;transform:translate(-50%,-50%) scale(.82) rotate(-8deg)}50%{opacity:.8;transform:translate(-50%,-50%) scale(1.18) rotate(8deg)}}
 .little-hello-card {
-  width:min(100%,650px);max-height:88vh;overflow:auto;position:relative;z-index:1;
-  padding:clamp(32px,6vw,54px);text-align:center;border-radius:30px;
+  width:min(92vw, 820px);max-height:90vh;overflow:auto;position:relative;z-index:1;
+  padding:clamp(42px,6.5vw,76px);text-align:center;border-radius:36px;
   border:1px solid rgba(204,183,255,.48);
   background:radial-gradient(ellipse at 50% 0%,rgba(143,111,211,.34),transparent 62%),radial-gradient(ellipse at 50% 100%,rgba(82,66,139,.15),transparent 65%),linear-gradient(145deg,#211d3d,#0c1020 78%);
-  box-shadow:0 28px 100px rgba(0,0,0,.62),0 0 65px rgba(151,120,230,.25),inset 0 1px rgba(255,255,255,.06);
-  animation:helloCardIn .9s cubic-bezier(.16,1,.3,1) both;
+  box-shadow:0 34px 120px rgba(0,0,0,.68),0 0 85px rgba(151,120,230,.34),0 0 150px rgba(177,151,255,.16),inset 0 1px rgba(255,255,255,.09);
+  animation:helloCardIn 1.65s cubic-bezier(.16,1,.3,1) both;
 }
-@keyframes helloCardIn {0%{opacity:0;transform:translateY(42px) scale(.86) rotateX(9deg);filter:blur(8px)}65%{opacity:1;transform:translateY(-5px) scale(1.015);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes helloCardIn {
+  0%{opacity:0;transform:translateY(70px) scale(.72) rotateX(12deg);filter:blur(18px);box-shadow:0 0 0 rgba(177,151,255,0)}
+  38%{opacity:.72;transform:translateY(-10px) scale(1.035) rotateX(0);filter:blur(3px);box-shadow:0 0 110px rgba(177,151,255,.42)}
+  68%{opacity:1;transform:translateY(4px) scale(.99);filter:blur(0)}
+  84%{transform:translateY(-2px) scale(1.008)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
 .little-hello-close {position:absolute;right:19px;top:16px;border:0;background:transparent;color:var(--muted);font-size:29px;z-index:2;}
 .little-hello-card-art {
-  width:94px;height:94px;margin:0 auto 22px;border-radius:29px;display:grid;place-items:center;overflow:hidden;
+  width:116px;height:116px;margin:0 auto 27px;border-radius:29px;display:grid;place-items:center;overflow:hidden;
   background:linear-gradient(145deg,#e5dcff,#9882df);color:#241a40;font-size:49px;
   box-shadow:0 0 30px rgba(188,159,255,.48),0 0 70px rgba(171,140,255,.18);
   animation:helloArtFloat 3.4s ease-in-out .8s infinite;
@@ -539,12 +545,12 @@ footer {
 .little-hello-card-art img {width:100%;height:100%;object-fit:cover;}
 @keyframes helloArtFloat {0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
 .little-hello-card h3 {
-  margin:0 18px 19px;color:#f1eaff;font-size:clamp(27px,5vw,36px);line-height:1.3;font-weight:550;
+  margin:0 18px 19px;color:#f1eaff;font-size:clamp(30px,5.2vw,42px);line-height:1.3;font-weight:550;
   text-shadow:0 0 24px rgba(201,174,255,.3);animation:helloTextReveal .8s .2s both;
 }
 .little-hello-card-message {
-  white-space:pre-wrap;overflow-wrap:anywhere;color:#e2dcef;font-size:clamp(16px,2.2vw,18px);
-  line-height:2;text-align:left;margin:0 auto 30px;max-width:540px;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:#e2dcef;font-size:clamp(17px,2.35vw,20px);
+  line-height:2.05;text-align:left;margin:0 auto 30px;max-width:540px;
   animation:helloTextReveal 1s .42s both;
 }
 @keyframes helloTextReveal {from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
@@ -598,11 +604,11 @@ footer {
   .little-hello-sticker {width:46px;height:46px;flex-basis:46px;}
   .little-hello-label {font-size:12px;}
   .little-hello-label strong {font-size:14px;}
-  .little-hello-backdrop {padding:12px;}
-  .little-hello-card {width:100%;max-height:90vh;padding:38px 22px 27px;border-radius:24px;}
-  .little-hello-card-art {width:78px;height:78px;border-radius:24px;font-size:42px;margin-bottom:18px;}
-  .little-hello-card h3 {font-size:clamp(25px,7vw,31px);margin-bottom:15px;}
-  .little-hello-card-message {font-size:16px;line-height:1.9;margin-bottom:23px;}
+  .little-hello-backdrop {padding:10px;}
+  .little-hello-card {width:100%;max-height:88vh;padding:48px 25px 32px;border-radius:28px;}
+  .little-hello-card-art {width:92px;height:92px;border-radius:26px;font-size:46px;margin-bottom:22px;}
+  .little-hello-card h3 {font-size:clamp(27px,7.5vw,34px);margin-bottom:18px;}
+  .little-hello-card-message {font-size:17px;line-height:1.95;margin-bottom:26px;}
   .little-hello-read-btn {font-size:13px;padding:14px 25px;}
 }
 </style>
@@ -1926,6 +1932,7 @@ const LITTLE_HELLO_READ_KEY = "symionosphere-little-hello-read-v1";
 let littleHelloIsOpen = false;
 // Reset on every page load: an unread active greeting gets its entrance again.
 let littleHelloEntrancePlayedThisLoad = false;
+let littleHelloAutoOpenTimer = null;
 
 function getLittleHelloReadEvents() {
   try {
@@ -1975,7 +1982,7 @@ function playLittleHelloCosmicEntrance() {
   bloom.className = "little-hello-cosmic-bloom";
   bloom.setAttribute("aria-hidden", "true");
   document.body.appendChild(bloom);
-  window.setTimeout(() => bloom.remove(), 8600);
+  window.setTimeout(() => bloom.remove(), 12400);
 }
 
 function renderLittleHello(settings = {}) {
@@ -1985,6 +1992,10 @@ function renderLittleHello(settings = {}) {
   const shouldShow = isEnabled && !alreadyRead;
 
   if (!shouldShow) {
+    if (littleHelloAutoOpenTimer) {
+      window.clearTimeout(littleHelloAutoOpenTimer);
+      littleHelloAutoOpenTimer = null;
+    }
     littleHelloLauncher.classList.remove("visible","materializing","settled","dismissing");
     littleHelloBackdrop.classList.remove("show","dismissing");
     littleHelloIsOpen = false;
@@ -2007,6 +2018,15 @@ function renderLittleHello(settings = {}) {
     void littleHelloLauncher.offsetWidth;
     littleHelloLauncher.classList.add("materializing");
     playLittleHelloCosmicEntrance();
+    if (littleHelloAutoOpenTimer) window.clearTimeout(littleHelloAutoOpenTimer);
+    const openingEventId = eventId;
+    littleHelloAutoOpenTimer = window.setTimeout(() => {
+      if (littleHelloSettings?.enabled === true &&
+          String(littleHelloSettings.eventId) === openingEventId &&
+          !hasReadLittleHello(openingEventId)) {
+        openLittleHelloMessage();
+      }
+    }, 12300);
   } else if (!sameEvent && !littleHelloLauncher.classList.contains("materializing")) {
     littleHelloLauncher.classList.remove("materializing","settled");
     littleHelloLauncher.classList.add("settled");
