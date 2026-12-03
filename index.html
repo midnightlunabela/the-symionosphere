@@ -611,6 +611,56 @@ footer {
   .little-hello-card-message {font-size:17px;line-height:1.95;margin-bottom:26px;}
   .little-hello-read-btn {font-size:13px;padding:14px 25px;}
 }
+
+/* CENTERED DREAMY INVITATION — shown before the actual message */
+.little-hello-launcher,
+.little-hello-launcher.visible {
+  position:fixed !important;
+  left:50% !important; top:50% !important; right:auto !important; bottom:auto !important;
+  width:min( min(560px, calc(100vw - 36px)), 560px) !important;
+  min-height:190px; box-sizing:border-box;
+  transform:translate(-50%,-50%);
+  display:none; flex-direction:column; justify-content:center; align-items:center;
+  gap:18px; padding:34px 38px !important; border-radius:34px !important;
+  text-align:center; white-space:normal;
+  background:linear-gradient(145deg,rgba(49,37,86,.97),rgba(17,17,43,.98)) !important;
+  border:1px solid rgba(218,201,255,.72) !important;
+  box-shadow:0 24px 90px rgba(0,0,0,.5),0 0 65px rgba(171,140,255,.42),inset 0 0 32px rgba(211,194,255,.08) !important;
+}
+.little-hello-launcher.visible {display:flex;}
+.little-hello-launcher.visible.materializing {
+  animation:helloCenterMaterialize 12s cubic-bezier(.16,.78,.2,1) both,
+            helloCenterFloat 5s ease-in-out 12s infinite !important;
+}
+.little-hello-launcher.visible.settled {
+  animation:helloCenterFloat 4.5s ease-in-out infinite !important;
+}
+.little-hello-sticker {
+  width:104px !important;height:104px !important;flex:0 0 104px !important;
+  border-radius:30px !important;font-size:55px !important;
+  box-shadow:0 0 32px rgba(191,164,255,.62),0 0 75px rgba(171,140,255,.25) !important;
+}
+.little-hello-label {text-align:center !important;font-size:15px !important;line-height:1.7 !important;}
+.little-hello-label strong {font-size:23px !important;margin-bottom:4px;letter-spacing:.02em;}
+.little-hello-launcher::before {inset:-38px !important;border-radius:48px !important;filter:blur(22px) !important;}
+@keyframes helloCenterMaterialize {
+  0%{opacity:0;transform:translate(-50%,-43%) scale(.35) rotate(-9deg);filter:blur(24px);}
+  20%{opacity:.08;transform:translate(-50%,-47%) scale(.52) rotate(-6deg);filter:blur(18px);}
+  42%{opacity:.35;transform:translate(-50%,-51%) scale(.78) rotate(-2deg);filter:blur(10px);}
+  66%{opacity:.78;transform:translate(-50%,-50%) scale(1.06) rotate(1deg);filter:blur(3px);}
+  84%{opacity:1;transform:translate(-50%,-50%) scale(.985) rotate(0);filter:blur(0);}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0);}
+}
+@keyframes helloCenterFloat {
+  0%,100%{transform:translate(-50%,-50%) translateY(0);}
+  50%{transform:translate(-50%,-50%) translateY(-9px);}
+}
+@media(max-width:600px){
+  .little-hello-launcher,.little-hello-launcher.visible {width:calc(100vw - 34px) !important;min-height:175px;padding:28px 22px !important;gap:14px;}
+  .little-hello-sticker {width:88px !important;height:88px !important;flex-basis:88px !important;font-size:47px !important;}
+  .little-hello-label strong {font-size:21px !important;}
+  .little-hello-label {font-size:14px !important;}
+}
 </style>
 </head>
 
@@ -2018,15 +2068,8 @@ function renderLittleHello(settings = {}) {
     void littleHelloLauncher.offsetWidth;
     littleHelloLauncher.classList.add("materializing");
     playLittleHelloCosmicEntrance();
-    if (littleHelloAutoOpenTimer) window.clearTimeout(littleHelloAutoOpenTimer);
-    const openingEventId = eventId;
-    littleHelloAutoOpenTimer = window.setTimeout(() => {
-      if (littleHelloSettings?.enabled === true &&
-          String(littleHelloSettings.eventId) === openingEventId &&
-          !hasReadLittleHello(openingEventId)) {
-        openLittleHelloMessage();
-      }
-    }, 12300);
+    // Keep the invitation centered on screen. Visitors open the actual
+    // message only when they tap this invitation.
   } else if (!sameEvent && !littleHelloLauncher.classList.contains("materializing")) {
     littleHelloLauncher.classList.remove("materializing","settled");
     littleHelloLauncher.classList.add("settled");
