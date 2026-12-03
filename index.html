@@ -414,11 +414,11 @@ footer {
   animation:none;
 }
 .little-hello-launcher.visible {display:flex;}
-/* First appearance: slowly condense from a faint patch of starlight. */
+/* Grand first appearance: a small celestial awakening across the screen. */
 .little-hello-launcher.visible.materializing {
-  animation:helloMaterialize 5s cubic-bezier(.18,.72,.22,1) both,
-            helloFloat 3.8s ease-in-out 5s infinite,
-            helloLauncherGlow 3.4s ease-in-out 5s infinite;
+  animation:helloGrandMaterialize 7.4s cubic-bezier(.16,.78,.2,1) both,
+            helloFloat 4.2s ease-in-out 7.4s infinite,
+            helloLauncherGlow 3.8s ease-in-out 7.4s infinite;
 }
 .little-hello-launcher.visible.settled {
   animation:helloFloat 3.8s ease-in-out infinite,
@@ -430,7 +430,37 @@ footer {
   background:radial-gradient(ellipse at center,rgba(194,169,255,.42) 0%,rgba(157,127,237,.2) 36%,transparent 72%);
   filter:blur(13px);
 }
-.little-hello-launcher.visible.materializing::before {animation:helloAuraGather 5s ease-out both;}
+.little-hello-launcher.visible.materializing::before {animation:helloAuraGather 7.4s ease-out both;}
+/* Full-screen stardust bloom is created only for a first-time event reveal. */
+.little-hello-cosmic-bloom {
+  position:fixed;inset:0;z-index:44;pointer-events:none;overflow:hidden;
+  opacity:0;background:
+    radial-gradient(ellipse at 82% 84%,rgba(174,145,255,.25),transparent 27%),
+    radial-gradient(ellipse at 50% 50%,rgba(104,82,168,.13),transparent 55%),
+    radial-gradient(ellipse at 18% 20%,rgba(190,169,255,.15),transparent 24%);
+  animation:helloCosmicBloom 7.4s ease-out both;
+}
+.little-hello-cosmic-bloom::before,.little-hello-cosmic-bloom::after {
+  content:"✦     ·       ✧         ·      ✦       ·        ✧";
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:rgba(235,224,255,.8);font-size:clamp(16px,3vw,30px);letter-spacing:clamp(8px,3vw,30px);
+  text-shadow:0 0 12px #c5aaff,0 0 34px #9875e8;
+  animation:helloCosmicDust 7.4s ease-out both;
+}
+.little-hello-cosmic-bloom::after {content:"·       ✧       ·        ✦       ·       ✧";transform:rotate(-18deg);font-size:clamp(12px,2vw,22px);animation-delay:.25s;}
+@keyframes helloCosmicBloom {
+  0%,12%{opacity:0;backdrop-filter:blur(0)}
+  32%{opacity:.92;backdrop-filter:blur(2px)}
+  54%{opacity:.68;backdrop-filter:blur(1px)}
+  78%{opacity:.24;backdrop-filter:blur(0)}
+  100%{opacity:0;backdrop-filter:blur(0)}
+}
+@keyframes helloCosmicDust {
+  0%{opacity:0;transform:scale(.3) rotate(-22deg);filter:blur(8px)}
+  28%{opacity:.9;transform:scale(.82) rotate(0);filter:blur(1px)}
+  52%{opacity:.7;transform:scale(1.2) rotate(12deg);filter:blur(0)}
+  100%{opacity:0;transform:scale(1.7) rotate(28deg);filter:blur(5px)}
+}
 .little-hello-launcher.visible.settled::before {animation:none;opacity:0;}
 .little-hello-sticker {
   width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
@@ -444,8 +474,17 @@ footer {
   content:"✧";position:absolute;right:-6px;top:-11px;color:#f0e7ff;font-size:21px;
   text-shadow:0 0 12px #c7aaff;opacity:0;
 }
-.little-hello-launcher.visible.materializing::after {animation:helloSparkle 1.9s ease-in-out 3.7s infinite;}
+.little-hello-launcher.visible.materializing::after {animation:helloSparkle 2.1s ease-in-out 6.2s infinite;}
 .little-hello-launcher.visible.settled::after {opacity:.65;animation:helloSparkle 2.5s ease-in-out infinite;}
+@keyframes helloGrandMaterialize {
+  0% {opacity:0;transform:translateY(28px) scale(.42) rotate(-12deg);filter:blur(22px);box-shadow:0 0 0 rgba(171,140,255,0)}
+  18% {opacity:.04;transform:translateY(23px) scale(.55) rotate(-8deg);filter:blur(18px);box-shadow:0 0 12px rgba(171,140,255,.04)}
+  38% {opacity:.2;transform:translateY(15px) scale(.72) rotate(-4deg);filter:blur(12px);box-shadow:0 0 35px rgba(171,140,255,.22)}
+  58% {opacity:.58;transform:translateY(7px) scale(.9) rotate(2deg);filter:blur(6px);box-shadow:0 0 65px rgba(190,164,255,.42)}
+  76% {opacity:.94;transform:translateY(-3px) scale(1.045) rotate(-1deg);filter:blur(1px);box-shadow:0 0 85px rgba(207,187,255,.55)}
+  88% {opacity:1;transform:translateY(1px) scale(.985) rotate(.4deg);filter:blur(0);box-shadow:0 0 54px rgba(190,164,255,.38)}
+  100% {opacity:1;transform:translateY(0) scale(1) rotate(0);filter:blur(0)}
+}
 @keyframes helloMaterialize {
   0% {opacity:0;transform:translateY(18px) scale(.62) rotate(-7deg);filter:blur(15px);}
   24% {opacity:.035;transform:translateY(13px) scale(.72) rotate(-4deg);filter:blur(12px);}
@@ -526,7 +565,7 @@ footer {
 .little-hello-preview strong {display:block;color:#e7dcff;font-size:12px;margin-bottom:7px;}
 .little-hello-preview p {white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:11px;line-height:1.8;margin:0;}
 @media(prefers-reduced-motion:reduce) {
-  .little-hello-launcher,.little-hello-launcher::before,.little-hello-launcher::after,.little-hello-card-art,.little-hello-backdrop::before,.little-hello-backdrop::after {animation:none!important;}
+  .little-hello-launcher,.little-hello-launcher::before,.little-hello-launcher::after,.little-hello-cosmic-bloom,.little-hello-card-art,.little-hello-backdrop::before,.little-hello-backdrop::after {animation:none!important;}
   .little-hello-launcher.visible {opacity:1;filter:none;transform:none;}
   .little-hello-card,.little-hello-card h3,.little-hello-card-message,.little-hello-read-btn,.little-hello-backdrop.show {animation:none!important;}
   .little-hello-backdrop.dismissing .little-hello-card,.little-hello-launcher.dismissing {animation:none!important;}
@@ -1923,6 +1962,16 @@ function setHelloArtwork(container,url,fallback = "✉️") {
   }
 }
 
+function playLittleHelloCosmicEntrance() {
+  const existing = document.querySelector(".little-hello-cosmic-bloom");
+  if (existing) existing.remove();
+  const bloom = document.createElement("div");
+  bloom.className = "little-hello-cosmic-bloom";
+  bloom.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bloom);
+  window.setTimeout(() => bloom.remove(), 7800);
+}
+
 function renderLittleHello(settings = {}) {
   littleHelloSettings = settings;
   const isEnabled = settings.enabled === true && Boolean(settings.eventId);
@@ -1954,6 +2003,7 @@ function renderLittleHello(settings = {}) {
       littleHelloLauncher.classList.add("settled");
     } else {
       littleHelloLauncher.classList.add("materializing");
+      playLittleHelloCosmicEntrance();
       try { localStorage.setItem(seenKey,"1"); }
       catch(error) { console.warn("Could not save Little Hello appearance state:",error); }
     }
