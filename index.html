@@ -714,7 +714,7 @@ footer {
     </div>
 
     <div class="sky-map-wrap">
-      <svg id="sky" viewBox="0 0 800 440" role="img" aria-label="An interactive Cancer constellation formed by submitted entries">
+      <svg id="sky" viewBox="0 0 800 440" role="img" aria-label="An interactive star map with a crescent-shaped cluster of entry stars and other entries scattered around it">
         <defs>
           <filter id="starGlow" x="-250%" y="-250%" width="600%" height="600%">
             <feGaussianBlur stdDeviation="2.2" result="blur"/>
@@ -736,7 +736,7 @@ footer {
     </div>
 
     <div class="sky-hint">
-      Each submitted entry becomes a star in our Cancer constellation · Drag a star to move it · Use + and − to zoom · Tap a star to read its message
+      Entries first gather into a crescent moon shape; additional entries become scattered stars · Drag a star to move it · Use + and − to zoom · Tap a star to read its message
     </div>
     <div class="sky-legend">
       <span><span class="legend-symbol">✧</span> Exclusively for Sy &amp; Symions</span>
@@ -1039,7 +1039,7 @@ let pointerMoved = false;
 let activePointerId = null;
 
 /* COMMUNITY STAR POSITION STORAGE */
-const STAR_POSITION_KEY = "symionosphere-cancer-entry-positions-v2";
+const STAR_POSITION_KEY = "symionosphere-crescent-entry-positions-v5";
 let savedStarPositions = loadStarPositions();
 
 function loadStarPositions() {
@@ -1340,9 +1340,9 @@ function sparkleMarkup(x,y,size,index = 0,eightPoint = false) {
   `;
 }
 
-/* CANCER CONSTELLATION — ENTRY-ONLY FORMATION */
+/* CRESCENT MOON — ENTRY-ONLY FORMATION */
 function drawCancerConstellation() {
-  /* The map starts completely empty. Submitted entries create every visible star. */
+  /* No decorative or placeholder stars: only submitted entries are rendered. */
   cancerStars.innerHTML = "";
   entryConnections.innerHTML = "";
 }
@@ -1358,42 +1358,47 @@ function stableHash(value) {
 }
 
 /*
-  Entries occupy the actual points of a simple Cancer-inspired Y formation.
-  No coordinates are rendered until an entry exists at that position.
-  Extra entries extend the three arms in a tidy, deterministic sequence.
+  The first entries form a recognizable crescent-moon silhouette.
+  Stars follow both the outer and inner curves so the formation has
+  a visible moon-shaped width instead of looking like a single C-shaped line.
+  All later entries are placed as individual scattered stars around the sky.
+  Positions are deterministic so the map stays consistent between visits.
 */
-const CANCER_ENTRY_NODES = [
-  {x:400,y:72,parent:null},
-  {x:400,y:166,parent:0},
-  {x:315,y:278,parent:1},
-  {x:485,y:278,parent:1},
-  {x:400,y:382,parent:1},
-  {x:265,y:345,parent:2},
-  {x:535,y:345,parent:3},
-  {x:400,y:425,parent:4},
-  {x:215,y:390,parent:5},
-  {x:585,y:390,parent:6},
-  {x:350,y:425,parent:7},
-  {x:450,y:425,parent:7}
+const CRESCENT_POSITIONS = [
+  /* Outer curve: upper tip, around the broad left side, to lower tip. */
+  {x:426,y:54},
+  {x:365,y:72},
+  {x:312,y:111},
+  {x:274,y:166},
+  {x:260,y:225},
+  {x:280,y:284},
+  {x:323,y:334},
+  {x:382,y:369},
+  /* Inner curve: return toward the upper tip, creating the crescent's hollow. */
+  {x:407,y:306},
+  {x:365,y:278},
+  {x:340,y:235},
+  {x:342,y:190},
+  {x:366,y:145},
+  {x:405,y:111}
 ];
 
-function getCancerNode(index) {
-  if (index < CANCER_ENTRY_NODES.length) return CANCER_ENTRY_NODES[index];
-  const extraIndex = index - CANCER_ENTRY_NODES.length;
-  const arm = extraIndex % 3;
-  const step = Math.floor(extraIndex / 3) + 1;
-  const bases = [CANCER_ENTRY_NODES[5],CANCER_ENTRY_NODES[6],CANCER_ENTRY_NODES[7]];
-  const base = bases[arm];
-  const direction = arm === 0 ? -1 : arm === 1 ? 1 : 0;
-  return {
-    x:Math.max(35,Math.min(765,base.x + direction * step * 42 + (arm === 2 ? (step % 2 ? -22 : 22) : 0))),
-    y:Math.max(35,Math.min(425,base.y + step * (arm === 2 ? 0 : 27))),
-    parent:arm === 0 ? 8 : arm === 1 ? 9 : 10 + ((step - 1) % 2)
-  };
+function getCrescentNode(index,entry) {
+  if (index < CRESCENT_POSITIONS.length) return {...CRESCENT_POSITIONS[index],parent:null};
+
+  /* Seeded placement keeps scattered stars in the same place on every redraw. */
+  const seed = stableHash(String(entry?.id || entry?.title || index));
+  const randA = ((seed * 9301 + 49297) % 233280) / 233280;
+  const randB = ((seed * 49297 + 9301) % 233280) / 233280;
+  const angle = randA * Math.PI * 2;
+  const radius = 75 + randB * 125;
+  const x = Math.max(38,Math.min(762,400 + Math.cos(angle) * radius * 1.65));
+  const y = Math.max(35,Math.min(405,220 + Math.sin(angle) * radius));
+  return {x,y,parent:null};
 }
 
 function getDefaultStarPosition(entry,index = 0) {
-  const node = getCancerNode(index);
+  const node = getCrescentNode(index,entry);
   return {x:node.x,y:node.y};
 }
 
@@ -1418,21 +1423,9 @@ function entryCreatedMillis(entry) {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function drawEntryConnections(visible) {
-  const nodes = visible.map((entry,index) => ({
-    entry,
-    index,
-    position:getStableStarPosition(entry,index)
-  }));
-  let markup = "";
-  nodes.forEach(node => {
-    const parentIndex = getCancerNode(node.index).parent;
-    if (parentIndex === null) return;
-    const parent = nodes.find(candidate => candidate.index === parentIndex);
-    if (!parent) return;
-    markup += `<line class="constellation-line" x1="${parent.position.x}" y1="${parent.position.y}" x2="${node.position.x}" y2="${node.position.y}"/>`;
-  });
-  entryConnections.innerHTML = markup;
+function drawEntryConnections() {
+  /* The crescent is formed by star placement alone; no tracing lines. */
+  entryConnections.innerHTML = "";
 }
 
 function drawEntryStars() {
@@ -1473,7 +1466,7 @@ function drawEntryStars() {
   });
 
   entryStars.innerHTML = markup;
-  drawEntryConnections(visible);
+  drawEntryConnections();
 
   entryStars.querySelectorAll(".entry-star").forEach(star => {
     star.addEventListener("click",event => {
@@ -1497,7 +1490,7 @@ function drawEntryStars() {
 
   skyStatus.textContent = visible.length
     ? `${visible.length} ${visible.length === 1 ? "entry-star" : "entry-stars"} forming this sky`
-    : "No entries in this sky yet. Your first message will begin the constellation. ✧";
+    : "No entries in this sky yet. Your messages will create our crescent of stars. ✧";
 }
 
 /* DRAG INDIVIDUAL COMMUNITY STARS */
