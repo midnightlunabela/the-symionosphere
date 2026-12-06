@@ -166,7 +166,7 @@ h1 {
 #sky.dragging { cursor:grabbing; }
 #skyViewport { transform-origin:0 0; }
 .constellation-line {
-  stroke:#a99adf;stroke-width:1.1;opacity:.55;stroke-dasharray:4 6;
+  stroke:#a99adf;stroke-width:1.35;stroke-linecap:round;opacity:.62;
 }
 .constellation-halo {
   fill:#bba8ff;opacity:.18;filter:url(#softGlow);
@@ -714,7 +714,7 @@ footer {
     </div>
 
     <div class="sky-map-wrap">
-      <svg id="sky" viewBox="0 0 800 440" role="img" aria-label="An interactive star map with a Y-shaped Cancer constellation">
+      <svg id="sky" viewBox="0 0 800 440" role="img" aria-label="An interactive Cancer constellation formed by submitted entries">
         <defs>
           <filter id="starGlow" x="-250%" y="-250%" width="600%" height="600%">
             <feGaussianBlur stdDeviation="2.2" result="blur"/>
@@ -728,14 +728,15 @@ footer {
           </filter>
         </defs>
         <g id="skyViewport">
-          <g id="cancerStars"></g>
+          <g id="cancerStars" aria-hidden="true"></g>
+          <g id="entryConnections" aria-hidden="true"></g>
           <g id="entryStars"></g>
         </g>
       </svg>
     </div>
 
     <div class="sky-hint">
-      Drag a community star to move it · Drag empty space to explore · Use + and − to zoom · Tap a star to read its message
+      Each submitted entry becomes a star in our Cancer constellation · Drag a star to move it · Use + and − to zoom · Tap a star to read its message
     </div>
     <div class="sky-legend">
       <span><span class="legend-symbol">✧</span> Exclusively for Sy &amp; Symions</span>
@@ -967,6 +968,7 @@ const formStatus = document.getElementById("formStatus");
 const entryCharacterCounter = document.getElementById("entryCharacterCounter");
 const weekSelect = document.getElementById("weekSelect");
 const entryStars = document.getElementById("entryStars");
+const entryConnections = document.getElementById("entryConnections");
 const cancerStars = document.getElementById("cancerStars");
 const archiveList = document.getElementById("archiveList");
 const skyStatus = document.getElementById("skyStatus");
@@ -1037,7 +1039,7 @@ let pointerMoved = false;
 let activePointerId = null;
 
 /* COMMUNITY STAR POSITION STORAGE */
-const STAR_POSITION_KEY = "symionosphere-community-star-positions-v1";
+const STAR_POSITION_KEY = "symionosphere-cancer-entry-positions-v2";
 let savedStarPositions = loadStarPositions();
 
 function loadStarPositions() {
@@ -1338,27 +1340,11 @@ function sparkleMarkup(x,y,size,index = 0,eightPoint = false) {
   `;
 }
 
-/* CANCER CONSTELLATION — FIXED Y SHAPE */
+/* CANCER CONSTELLATION — ENTRY-ONLY FORMATION */
 function drawCancerConstellation() {
-  const points = [[400,90],[400,190],[285,310],[515,310],[400,390]];
-  const lines = [[0,1],[1,2],[1,3],[1,4]];
-  let markup = "";
-
-  lines.forEach(([a,b]) => {
-    markup += `<line class="constellation-line" x1="${points[a][0]}" y1="${points[a][1]}" x2="${points[b][0]}" y2="${points[b][1]}"/>`;
-  });
-
-  points.forEach(([x,y],i) => {
-    markup += `<circle class="constellation-halo" cx="${x}" cy="${y}" r="20"/>`;
-    markup += sparkleMarkup(x,y,i === 1 ? 15 : 12,i,true);
-  });
-
-  const tiny = [
-    [350,140,5],[450,145,5],[330,260,5],[470,260,5],[250,355,6],
-    [550,355,6],[390,45,5],[430,405,5],[570,190,4],[220,200,4]
-  ];
-  tiny.forEach(([x,y,s],i) => markup += sparkleMarkup(x,y,s,i,i % 2 === 0));
-  cancerStars.innerHTML = markup;
+  /* The map starts completely empty. Submitted entries create every visible star. */
+  cancerStars.innerHTML = "";
+  entryConnections.innerHTML = "";
 }
 
 /* STABLE STAR POSITION GENERATOR */
@@ -1371,14 +1357,44 @@ function stableHash(value) {
   return hash >>> 0;
 }
 
-function getDefaultStarPosition(entry,index = 0) {
-  const seed = stableHash(String(entry.id || entry.title || index));
-  const randomX = (seed & 0xffff) / 65535;
-  const randomY = ((seed >>> 16) & 0xffff) / 65535;
+/*
+  Entries occupy the actual points of a simple Cancer-inspired Y formation.
+  No coordinates are rendered until an entry exists at that position.
+  Extra entries extend the three arms in a tidy, deterministic sequence.
+*/
+const CANCER_ENTRY_NODES = [
+  {x:400,y:72,parent:null},
+  {x:400,y:166,parent:0},
+  {x:315,y:278,parent:1},
+  {x:485,y:278,parent:1},
+  {x:400,y:382,parent:1},
+  {x:265,y:345,parent:2},
+  {x:535,y:345,parent:3},
+  {x:400,y:425,parent:4},
+  {x:215,y:390,parent:5},
+  {x:585,y:390,parent:6},
+  {x:350,y:425,parent:7},
+  {x:450,y:425,parent:7}
+];
+
+function getCancerNode(index) {
+  if (index < CANCER_ENTRY_NODES.length) return CANCER_ENTRY_NODES[index];
+  const extraIndex = index - CANCER_ENTRY_NODES.length;
+  const arm = extraIndex % 3;
+  const step = Math.floor(extraIndex / 3) + 1;
+  const bases = [CANCER_ENTRY_NODES[5],CANCER_ENTRY_NODES[6],CANCER_ENTRY_NODES[7]];
+  const base = bases[arm];
+  const direction = arm === 0 ? -1 : arm === 1 ? 1 : 0;
   return {
-    x:65 + randomX * 670,
-    y:65 + randomY * 325
+    x:Math.max(35,Math.min(765,base.x + direction * step * 42 + (arm === 2 ? (step % 2 ? -22 : 22) : 0))),
+    y:Math.max(35,Math.min(425,base.y + step * (arm === 2 ? 0 : 27))),
+    parent:arm === 0 ? 8 : arm === 1 ? 9 : 10 + ((step - 1) % 2)
   };
+}
+
+function getDefaultStarPosition(entry,index = 0) {
+  const node = getCancerNode(index);
+  return {x:node.x,y:node.y};
 }
 
 function getStableStarPosition(entry,index = 0) {
@@ -1390,18 +1406,45 @@ function getStableStarSize(entry) {
   return 8 + (seed % 7);
 }
 
-/* COMMUNITY MESSAGE STARS */
+/* COMMUNITY MESSAGE STARS — THE ENTRIES FORM THE CONSTELLATION */
 let pendingArrivalId = null;
+let currentVisibleEntries = [];
+
+function entryCreatedMillis(entry) {
+  const value = entry.createdAt;
+  if (value && typeof value.toMillis === "function") return value.toMillis();
+  if (value && typeof value.seconds === "number") return value.seconds * 1000;
+  const parsed = Date.parse(value || "");
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function drawEntryConnections(visible) {
+  const nodes = visible.map((entry,index) => ({
+    entry,
+    index,
+    position:getStableStarPosition(entry,index)
+  }));
+  let markup = "";
+  nodes.forEach(node => {
+    const parentIndex = getCancerNode(node.index).parent;
+    if (parentIndex === null) return;
+    const parent = nodes.find(candidate => candidate.index === parentIndex);
+    if (!parent) return;
+    markup += `<line class="constellation-line" x1="${parent.position.x}" y1="${parent.position.y}" x2="${node.position.x}" y2="${node.position.y}"/>`;
+  });
+  entryConnections.innerHTML = markup;
+}
 
 function drawEntryStars() {
   const visible = allEntries.filter(entry => {
     if (selectedWeek === "current") return entry.weekKey === getWeekKey();
     return entry.weekKey === selectedWeek;
-  });
-
+  }).sort((a,b) => entryCreatedMillis(a) - entryCreatedMillis(b));
+  currentVisibleEntries = visible;
   let markup = "";
 
-  visible.forEach((entry,index) => {
+  visible.forEach(entry => {
+    const index = visible.indexOf(entry);
     const position = getStableStarPosition(entry,index);
     const defaultPosition = getDefaultStarPosition(entry,index);
     const x = defaultPosition.x;
@@ -1424,12 +1467,13 @@ function drawEntryStars() {
          transform="translate(${offsetX} ${offsetY})">
         <circle cx="${x}" cy="${y}" r="${size * 2.8}"
           fill="#a98cff" opacity=".14" filter="url(#softGlow)"/>
-        ${sparkleMarkup(x,y,size,index,index % 3 === 0)}
+        ${sparkleMarkup(x,y,size, index,index % 3 === 0)}
       </g>
     `;
   });
 
   entryStars.innerHTML = markup;
+  drawEntryConnections(visible);
 
   entryStars.querySelectorAll(".entry-star").forEach(star => {
     star.addEventListener("click",event => {
@@ -1451,8 +1495,9 @@ function drawEntryStars() {
     });
   });
 
-  skyStatus.textContent =
-    `${visible.length} ${visible.length === 1 ? "star" : "stars"} in this sky`;
+  skyStatus.textContent = visible.length
+    ? `${visible.length} ${visible.length === 1 ? "entry-star" : "entry-stars"} forming this sky`
+    : "No entries in this sky yet. Your first message will begin the constellation. ✧";
 }
 
 /* DRAG INDIVIDUAL COMMUNITY STARS */
@@ -1505,6 +1550,7 @@ entryStars.addEventListener("pointermove",event => {
   drag.star.dataset.positionX = newX;
   drag.star.dataset.positionY = newY;
   drag.star.setAttribute("transform",`translate(${newX - baseX} ${newY - baseY})`);
+  drawEntryConnections(currentVisibleEntries);
 });
 
 function finishStarDrag(event) {
