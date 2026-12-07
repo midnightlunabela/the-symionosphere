@@ -714,7 +714,7 @@ footer {
     </div>
 
     <div class="sky-map-wrap">
-      <svg id="sky" viewBox="0 0 800 440" role="img" aria-label="An interactive star map with a crescent-shaped cluster of entry stars and other entries scattered around it">
+      <svg id="sky" viewBox="0 0 800 440" role="img" aria-label="An interactive star map with a permanent crescent moon and community entry stars scattered around it">
         <defs>
           <filter id="starGlow" x="-250%" y="-250%" width="600%" height="600%">
             <feGaussianBlur stdDeviation="2.2" result="blur"/>
@@ -726,6 +726,14 @@ footer {
           <filter id="softGlow" x="-250%" y="-250%" width="600%" height="600%">
             <feGaussianBlur stdDeviation="8"/>
           </filter>
+          <linearGradient id="moonGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4d6"/>
+            <stop offset="48%" stop-color="#d9c5ff"/>
+            <stop offset="100%" stop-color="#9b79e8"/>
+          </linearGradient>
+          <filter id="moonGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="10"/>
+          </filter>
         </defs>
         <g id="skyViewport">
           <g id="cancerStars" aria-hidden="true"></g>
@@ -736,7 +744,7 @@ footer {
     </div>
 
     <div class="sky-hint">
-      Drag a star to move it · Use + and − to zoom · Tap a star to read its message
+      A crescent moon watches over the sky while every entry shines as its own scattered star · Drag a star to move it · Use + and − to zoom · Tap a star to read its message
     </div>
     <div class="sky-legend">
       <span><span class="legend-symbol">✧</span> Exclusively for Sy &amp; Symions</span>
@@ -1039,7 +1047,7 @@ let pointerMoved = false;
 let activePointerId = null;
 
 /* COMMUNITY STAR POSITION STORAGE */
-const STAR_POSITION_KEY = "symionosphere-crescent-entry-positions-v5";
+const STAR_POSITION_KEY = "symionosphere-scattered-entry-positions-v6";
 let savedStarPositions = loadStarPositions();
 
 function loadStarPositions() {
@@ -1358,42 +1366,24 @@ function stableHash(value) {
 }
 
 /*
-  The first entries form a recognizable crescent-moon silhouette.
-  Stars follow both the outer and inner curves so the formation has
-  a visible moon-shaped width instead of looking like a single C-shaped line.
-  All later entries are placed as individual scattered stars around the sky.
-  Positions are deterministic so the map stays consistent between visits.
+  Every community entry is positioned independently around the permanent moon.
+  Seeded placement keeps stars stable between redraws and visits.
 */
-const CRESCENT_POSITIONS = [
-  /* Outer curve: upper tip, around the broad left side, to lower tip. */
-  {x:426,y:54},
-  {x:365,y:72},
-  {x:312,y:111},
-  {x:274,y:166},
-  {x:260,y:225},
-  {x:280,y:284},
-  {x:323,y:334},
-  {x:382,y:369},
-  /* Inner curve: return toward the upper tip, creating the crescent's hollow. */
-  {x:407,y:306},
-  {x:365,y:278},
-  {x:340,y:235},
-  {x:342,y:190},
-  {x:366,y:145},
-  {x:405,y:111}
-];
-
-function getCrescentNode(index,entry) {
-  if (index < CRESCENT_POSITIONS.length) return {...CRESCENT_POSITIONS[index],parent:null};
-
-  /* Seeded placement keeps scattered stars in the same place on every redraw. */
-  const seed = stableHash(String(entry?.id || entry?.title || index));
-  const randA = ((seed * 9301 + 49297) % 233280) / 233280;
-  const randB = ((seed * 49297 + 9301) % 233280) / 233280;
-  const angle = randA * Math.PI * 2;
-  const radius = 75 + randB * 125;
-  const x = Math.max(38,Math.min(762,400 + Math.cos(angle) * radius * 1.65));
-  const y = Math.max(35,Math.min(405,220 + Math.sin(angle) * radius));
+function getScatteredStarPosition(entry,index = 0) {
+  let state = stableHash(String(entry?.id || entry?.title || index));
+  const random = () => {
+    state = (Math.imul(state,1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  let x = 400, y = 220;
+  /* Keep the moon visible by avoiding its immediate surroundings. */
+  for (let attempt = 0; attempt < 30; attempt++) {
+    x = 38 + random() * 724;
+    y = 30 + random() * 380;
+    const dx = (x - 400) / 1.05;
+    const dy = y - 220;
+    if (dx * dx + dy * dy > 105 * 105) break;
+  }
   return {x,y,parent:null};
 }
 
@@ -1411,7 +1401,7 @@ function getStableStarSize(entry) {
   return 8 + (seed % 7);
 }
 
-/* COMMUNITY MESSAGE STARS — THE ENTRIES FORM THE CONSTELLATION */
+/* COMMUNITY MESSAGE STARS — SCATTERED AROUND THE PERMANENT MOON */
 let pendingArrivalId = null;
 let currentVisibleEntries = [];
 
@@ -1424,7 +1414,7 @@ function entryCreatedMillis(entry) {
 }
 
 function drawEntryConnections() {
-  /* The crescent is formed by star placement alone; no tracing lines. */
+  /* No connecting lines: every entry is an independent star. */
   entryConnections.innerHTML = "";
 }
 
@@ -1489,8 +1479,8 @@ function drawEntryStars() {
   });
 
   skyStatus.textContent = visible.length
-    ? `${visible.length} ${visible.length === 1 ? "entry-star" : "entry-stars"} forming this sky`
-    : "No entries in this sky yet. Your messages will create our crescent of stars. ✧";
+    ? `${visible.length} ${visible.length === 1 ? "entry-star" : "entry-stars"} scattered across this sky`
+    : "The moon is keeping our sky company. Add a message to place the first star. ✧";
 }
 
 /* DRAG INDIVIDUAL COMMUNITY STARS */
