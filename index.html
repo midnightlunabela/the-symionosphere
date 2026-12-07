@@ -661,6 +661,35 @@ footer {
   .little-hello-label strong {font-size:21px !important;}
   .little-hello-label {font-size:14px !important;}
 }
+
+/* A small, softly glowing moon that twinkles with the star field. */
+.decorative-crescent {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:moonDrift 6.5s ease-in-out infinite;
+}
+.decorative-crescent .moon-halo {
+  animation:moonPulse 4.8s ease-in-out infinite;
+}
+.decorative-crescent .moon-sparkle {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:moonSparkle 3.6s ease-in-out infinite;
+}
+.decorative-crescent .moon-sparkle:nth-of-type(2) { animation-delay:-1.2s; }
+.decorative-crescent .moon-sparkle:nth-of-type(3) { animation-delay:-2.1s; }
+@keyframes moonDrift {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-3px); }
+}
+@keyframes moonPulse {
+  0%,100% { opacity:.22; }
+  50% { opacity:.48; }
+}
+@keyframes moonSparkle {
+  0%,100% { opacity:.35; transform:scale(.78) rotate(0deg); }
+  50% { opacity:1; transform:scale(1.18) rotate(18deg); }
+}
 </style>
 </head>
 
@@ -1342,15 +1371,27 @@ function sparkleMarkup(x,y,size,index = 0,eightPoint = false) {
 
 /* DECORATIVE CRESCENT MOON — COMMUNITY STARS ARE INDEPENDENT */
 function drawCancerConstellation() {
-  /* The moon is a permanent decoration, not a formation made from entries. */
+  /* A petite decorative moon; community entries remain independent stars. */
   cancerStars.innerHTML = `
     <g class="decorative-crescent" aria-hidden="true">
-      <path d="M 425 91 A 132 132 0 1 0 425 349 A 99 99 0 1 1 425 91 Z"
-        fill="#cdbbff" opacity=".16" filter="url(#softGlow)" transform="scale(1.08) translate(-29 -18)"/>
-      <path d="M 425 91 A 132 132 0 1 0 425 349 A 99 99 0 1 1 425 91 Z"
-        fill="#e4d9ff" opacity=".96" filter="url(#starGlow)"/>
-      <path d="M 425 91 A 132 132 0 1 0 425 349 A 99 99 0 1 1 425 91 Z"
-        fill="none" stroke="#fffaff" stroke-width="1.5" opacity=".62"/>
+      <path class="moon-halo"
+        d="M 414 184 A 39 39 0 1 0 414 256 A 29 29 0 1 1 414 184 Z"
+        fill="#bba5ff" opacity=".34" filter="url(#softGlow)"/>
+      <path
+        d="M 414 184 A 39 39 0 1 0 414 256 A 29 29 0 1 1 414 184 Z"
+        fill="#eee7ff" opacity=".98" filter="url(#starGlow)"/>
+      <path
+        d="M 414 184 A 39 39 0 1 0 414 256 A 29 29 0 1 1 414 184 Z"
+        fill="none" stroke="#fffaff" stroke-width="1.1" opacity=".82"/>
+      <g class="moon-sparkle" fill="#f2eaff" filter="url(#starGlow)">
+        <path d="M 447 183 L 449 189 L 455 191 L 449 193 L 447 199 L 445 193 L 439 191 L 445 189 Z"/>
+      </g>
+      <g class="moon-sparkle" fill="#d9caff" filter="url(#starGlow)">
+        <path d="M 363 246 L 364.5 251 L 369.5 252.5 L 364.5 254 L 363 259 L 361.5 254 L 356.5 252.5 L 361.5 251 Z"/>
+      </g>
+      <g class="moon-sparkle" fill="#fff7ff" filter="url(#starGlow)">
+        <circle cx="438" cy="264" r="2.1"/>
+      </g>
     </g>
   `;
   entryConnections.innerHTML = "";
@@ -1385,8 +1426,8 @@ function getScatteredStarPosition(entry,index = 0) {
     y = 32 + random() * 376;
     const dx = (x - 400) * 0.88;
     const dy = y - 220;
-    /* Keep a generous breathing space around the moon. */
-    if ((dx * dx) + (dy * dy) > 158 * 158) break;
+    /* Leave only a small pocket around the petite moon. */
+    if ((dx * dx) + (dy * dy) > 66 * 66) break;
   }
   return {x,y};
 }
@@ -1404,7 +1445,7 @@ function getStableStarSize(entry) {
   return 8 + (seed % 7);
 }
 
-/* COMMUNITY MESSAGE STARS — THE ENTRIES FORM THE CONSTELLATION */
+/* COMMUNITY MESSAGE STARS — EACH ENTRY IS AN INDEPENDENT STAR */
 let pendingArrivalId = null;
 let currentVisibleEntries = [];
 
@@ -1417,7 +1458,7 @@ function entryCreatedMillis(entry) {
 }
 
 function drawEntryConnections() {
-  /* The crescent is formed by star placement alone; no tracing lines. */
+  /* No connecting lines: the decorative moon is separate from entry stars. */
   entryConnections.innerHTML = "";
 }
 
